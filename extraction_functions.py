@@ -10,6 +10,7 @@ import datetime
 import requests
 import json
 import os
+import re
 
 #defining web scraping function
 def scraping_method(url,station,origin):
@@ -47,126 +48,110 @@ def portus_table_scraping(station):
     try:
         table_df["Fecha  (GMT)"]=datetime.datetime.fromtimestamp(date_last)
     except UnboundLocalError:
-        print("No data available from this buoy")
+        table_df.attrs["warning"] = "No data available from Portus"
     table_df=table_df.rename(columns={'Hm0': 'Altura Signif. del Oleaje (m)', 'Hmax': 'Altura Máxima del Oleaje (m)', 'MeanDir': 'Direcc. Media de Proced. (º)', 'MeanDirPeak': 'Direcc. de pico de proced. (º)', 'Tm02': 'Periodo Medio Tm02 (s)', 'Tp': 'Periodo de Pico (s)'})
     table_df["StationCode"]=station
 
     return table_df
 
 def met_office_table_scraping(url):
-    chrome_options = Options()
-    chrome_options.add_argument("--headless=new")
-    driver = webdriver.Chrome(options=chrome_options)
-    driver.get(url)
-    html = driver.page_source.encode("utf-8")
-    driver.quit()
+    def _extract_data_value(td):
+        if td is None:
+            return "N/A"
+        el = td.find(attrs={"data-value": True})
+        if el is not None and el.get("data-value") not in (None, ""):
+            return str(el["data-value"]).strip()
+        return "N/A"
 
-    soup = BeautifulSoup(html, "html.parser")
+    def _extract_wind(td):
+        if td is None:
+            return "N/A", "N/A"
+        speed_el = td.find("span", class_="speed", attrs={"data-value": True})
+        dir_el = td.find("span", class_="direction", attrs={"data-value": True})
+        if speed_el is not None and dir_el is not None:
+            return str(speed_el["data-value"]).strip(), str(dir_el["data-value"]).strip()
+        div = td.find("div", attrs={"aria-label": True})
+        if div is not None:
+            parts = div["aria-label"].split()
+            if len(parts) >= 3:
+                return parts[0], parts[2]
+        return "N/A", "N/A"
 
-    #saves values from the table as td objects
-    td_objs=[BeautifulSoup(f"{td}","html.parser").td for td in soup.find_all("td")]
+    try:
+        response = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
+        response.raise_for_status()
+    except requests.RequestException as e:
+        empty_df = pd.DataFrame()
+        empty_df.attrs["warning"] = f"Failed to fetch Met Office URL: {e}"
+        return empty_df
 
-    #initialise category containers
-    temperature_td = []
-    wind_td = []
-    humidity_td = []
-    pressure_td = []
-    dew_point_td = []
-    sea_temperature_td = []
-    wave_height_td = []
-    wave_period_td = []
+    soup = BeautifulSoup(response.content, "html.parser")
+    day_divs = soup.select("div.marine-obs-day")
 
+    if not day_divs:
+        empty_df = pd.DataFrame()
+        empty_df.attrs["warning"] = f"No marine observation tables found (final URL: {response.url})"
+        return empty_df
 
-    #fill category containers with td data
-    for td in td_objs:
-        if td["data-test-label"].startswith("temp"):
-            temperature_td.append(td)
-        elif td["data-test-label"].startswith("wind"):
-            wind_td.append(td)
-        elif td["data-test-label"].startswith("humidity"):
-            humidity_td.append(td)
-        elif td["data-test-label"].startswith("pressure"):
-            pressure_td.append(td)
-        elif td["data-test-label"].startswith("dewPoint"):
-            dew_point_td.append(td)
-        elif td["data-test-label"].startswith("waveHeight"):
-            wave_height_td.append(td)
-        elif td["data-test-label"].startswith("wavePeriod"):
-            wave_period_td.append(td)
-        elif td["data-test-label"].startswith("seaTemp"):
-            sea_temperature_td.append(td)
+    records = []
 
-    #initialize empty dictionary
-    df_dict={}
+    for day_div in day_divs:
+        date_str = (day_div.get("data-content-id") or "").strip()
+        table = day_div.find("table")
+        if not date_str or table is None:
+            continue
 
-    #data extraction
-    for i in range(len(temperature_td)):
+        header_row = table.find("tr")
+        if header_row is None:
+            continue
 
-        temperature=temperature_td[i]
-        wind=wind_td[i]
-        humidity=humidity_td[i]
-        pressure=pressure_td[i]
-        dew_point=dew_point_td[i]
-        sea_temperature=sea_temperature_td[i]
-        wave_height=wave_height_td[i]
-        wave_period=wave_period_td[i]
+        time_headers = [
+            (th["id"], th.get_text(strip=True))
+            for th in header_row.find_all("th")
+            if th.get("id")
+        ]
 
-        #extract date and time
-        date_raw=temperature["data-test-label"].split('-')
-        day_time_raw=date_raw[-1].split("T")
-        time_raw=day_time_raw[1].split(":")
-        year,month,day=date_raw[1],date_raw[2],day_time_raw[0]
-        hour,minutes=time_raw[0],time_raw[1]
-        #print(year,month,day,hour,minute)
+        cells_by_time = {time_id: {} for time_id, _ in time_headers}
+        for td in table.find_all("td"):
+            headers = td.get("headers") or []
+            if len(headers) >= 2:
+                time_id, metric_id = headers[0], headers[1]
+                if time_id in cells_by_time:
+                    metric_name = re.sub(r"^d\d+", "", metric_id)
+                    cells_by_time[time_id][metric_name] = td
 
-        #extract temperature
-        temperature=temperature.div["data-value"]
+        for time_id, time_str in time_headers:
+            metrics = cells_by_time.get(time_id, {})
+            temperature = _extract_data_value(metrics.get("Temp"))
+            wind_speed, wind_direction = _extract_wind(metrics.get("Wind"))
+            humidity = _extract_data_value(metrics.get("Humidity"))
+            pressure_raw = _extract_data_value(metrics.get("Pressure"))
+            pressure = pressure_raw.split(".")[0] if pressure_raw != "N/A" else "N/A"
+            dew_point = _extract_data_value(metrics.get("DewPointTemp"))
+            sea_temperature = _extract_data_value(metrics.get("SeaTemp"))
+            wave_height = _extract_data_value(metrics.get("WaveHeight"))
+            wave_period = _extract_data_value(metrics.get("WavePeriod"))
 
-        #extract wind speed and direction (kt)
-        wind_raw = wind.div["aria-label"].split(" ")
-        wind_speed, wind_direction = wind_raw[0], wind_raw[2]
+            records.append({
+                "Temperatura (°C)": temperature,
+                "Altura Signif. del Oleaje (m)": wave_height,
+                "Periodo Medio Tm02 (s)": wave_period,
+                "Temperatura del mar (°C)": sea_temperature,
+                "Presión atmosférica (hPa)": pressure,
+                "Viento (kt)": wind_speed,
+                "Dirección del viento": wind_direction,
+                "Punto de rocío (°C)": dew_point,
+                "Humedad": f"{humidity}%" if humidity != "N/A" else "N/A",
+                "Fecha  (GMT)": f"{date_str} {time_str}:00",
+            })
 
-        #extract humidity (%)
-        humidity=humidity.span["data-value"]
-
-        #extract pressure (hPa)
-        pressure=pressure.span["data-value"].split('.')[0]
-        
-        #extract dew point (°C)
-        dew_point=dew_point.span["data-value"]
-
-        #extract sea temperature (°C)
-        sea_temperature=sea_temperature.span["data-value"]
-
-        #extract wave height (m) and period (s)
-        wave_height=wave_height.span["data-value"]
-        wave_period=wave_period.span["data-value"]
-
-        if i == 0:
-            df_dict["Temperatura (°C)"]= [f"{temperature}"]
-            df_dict["Altura Signif. del Oleaje (m)"]= [f"{wave_height}"]
-            df_dict["Periodo Medio Tm02 (s)"]= [f"{wave_period}"]
-            df_dict["Temperatura del mar (°C)"]= [f"{sea_temperature}"]
-            df_dict["Presión atmosférica (hPa)"]= [f"{pressure}"]
-            df_dict["Viento (kt)"]= [wind_speed]
-            df_dict["Dirección del viento"]= [wind_direction]
-            df_dict["Punto de rocío (°C)"]= [f"{dew_point}"]
-            df_dict["Humedad"]= [f"{humidity}%"]
-            df_dict["Fecha  (GMT)"]=[f"{year}-{month}-{day} {hour}:{minutes}:00"]
-        else:
-            df_dict["Temperatura (°C)"].append(f"{temperature}")
-            df_dict["Altura Signif. del Oleaje (m)"].append(f"{wave_height}")
-            df_dict["Periodo Medio Tm02 (s)"].append (f"{wave_period}")
-            df_dict["Temperatura del mar (°C)"].append (f"{sea_temperature}")
-            df_dict["Presión atmosférica (hPa)"].append(f"{pressure}")
-            df_dict["Viento (kt)"].append(wind_speed)
-            df_dict["Dirección del viento"].append(wind_direction)
-            df_dict["Punto de rocío (°C)"].append(f"{dew_point}")
-            df_dict["Humedad"].append(f"{humidity}%")
-            df_dict["Fecha  (GMT)"].append(f"{year}-{month}-{day} {hour}:{minutes}:00")
-
-    df = pd.DataFrame(df_dict)
-    return df
+    # Place the most recent observation first (index 0)
+    records.reverse()
+    return pd.DataFrame(records)
 
     
 
@@ -193,8 +178,9 @@ def labouee_table_scraping(url):
 
     # Check if td_texts is empty after cleaning
     if not td_texts or len(td_texts) < 6:
-        print(f"Warning: Expected at least 6 data elements, but found {len(td_texts)}. URL: {url}")
-        return pd.DataFrame()  # Return empty dataframe instead of crashing
+        empty_df = pd.DataFrame()
+        empty_df.attrs["warning"] = f"Expected at least 6 data elements, found {len(td_texts)}"
+        return empty_df  # Return empty dataframe instead of crashing
 
     #we are interested in the fist 8 values
     #extract date and time values for last observation from the raw_extract 

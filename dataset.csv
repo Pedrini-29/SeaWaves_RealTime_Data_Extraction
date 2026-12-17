@@ -13,8 +13,8 @@ StationCode,Station_Name,Longitude,Latitude,Depth,Conjunto de datos,URL,widget_c
 1421,Boya de Santa Cruz de Tenerife,-16.239,28.4648,56,REDCOS,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1421&variables=WAVE&isRadar=false&latId=&lonId=&locale=es,6
 2446,Boya de Tenerife Sur,-16.6144,27.9966,710,REDEXT,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2446&variables=WAVE&isRadar=false&latId=&lonId=&locale=es,7
 32001,Boya de Gascogne ,-5,45.3,,ODASMAWS,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=32001&variables=WAVE&isRadar=false&latId=&lonId=&locale=es,2
-32163,Boya Brittany ,-8.47,47.55,,METOFFICE,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/162163,0
-22092,Boya M3 SW of Mizen Head-MI ,-10.33,51.13,,METOFFICE,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/162092,0
+32163,Boya Brittany ,-8.47,47.55,,METOFFICE,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gb3yx,0
+22092,Boya M3 SW of Mizen Head-MI ,-10.33,51.13,,METOFFICE,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gc0du,0
 6200079,Buoy Saint-Jean-de-Luz,-1.6766,43.403,,LABOUEE,https://labouee.app/en/buoy/saint-jean-de-luz,
 6200066,Buoy Anglet,-1.614,43.53,,LABOUEE,https://labouee.app/en/buoy/anglet,
 6200064,Buoy Cap Ferret,-1.4478,44.6503,,LABOUEE,https://labouee.app/en/buoy/cap-ferret,

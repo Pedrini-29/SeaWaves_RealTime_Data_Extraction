@@ -17,6 +17,9 @@ from map_design_functions import fancy_html,marker_color,c_height,c_width
 #run map on web browser
 import webbrowser
 
+#fetch progress diagnostics
+from tqdm.asyncio import tqdm
+
 
 
 # %%
@@ -36,13 +39,12 @@ URLs
 # %%
 import asyncio
 
-def scraping_sync(row, idx, total):
+def scraping_sync(row):
     temp_table = scraping_method(
         row["URL"],
         row["StationCode"],
         str(row["Conjunto de datos"])
     )
-    print(f"{idx + 1}/{total}")
     temp_table["StationCode"] = row["StationCode"]
     return temp_table
 
@@ -51,22 +53,20 @@ async def scrape_all(URLs, max_concurrent=5):
     loop = asyncio.get_running_loop()
     sem = asyncio.Semaphore(max_concurrent)
 
-    async def run_one(row, idx):
+    async def run_one(row):
         async with sem:
             return await loop.run_in_executor(
                 None,
                 scraping_sync,
-                row,
-                idx,
-                len(URLs)
+                row
             )
 
     tasks = [
-        run_one(row, idx)
-        for idx, row in URLs.iterrows()
+        run_one(row)
+        for _, row in URLs.iterrows()
     ]
 
-    return await asyncio.gather(*tasks)
+    return await tqdm.gather(*tasks, desc="Scraping buoys", unit="buoy")
 
 # %%
 #code extraction with asyncio
@@ -91,11 +91,19 @@ for idx,row in URLs.iterrows():
 # %%
 #select only most recent data
 recent = []
+failed_stations = []
 
-for table in tables:
+for (_, row_info), table in zip(df.iterrows(), tables):
     try:
         recent.append(table.loc[0])
     except KeyError:
+        reason = table.attrs.get("warning", "No data returned")
+        failed_stations.append((
+            row_info["StationCode"],
+            str(row_info["Station_Name"]).strip(),
+            str(row_info["Conjunto de datos"]).strip(),
+            reason,
+        ))
         continue
 
 
@@ -121,7 +129,8 @@ recent_df=temp_list[0].T.reset_index()
 
 # %%
 #Create the map
-m_3 = folium.Map(location=[43.26,-2.93], zoom_start=4.5)
+m_3 = folium.Map(location=[43.26,-2.93], zoom_start=4.5, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+    attr="Esri",)
 
 css = """
 <style>
@@ -191,6 +200,16 @@ for idx, row in recent_df.iterrows():
     folium.Marker([row['Latitude'], row['Longitude']], popup=popup, icon=folium.Icon(color=marker_color(sign_wave),icon_color="white",icon="water",angle=0,prefix='fa')).add_to(m_3)
                 
 m_3.save("buoys.html")
+
+print("\n--- Extraction Summary ---")
+print(f"Loaded: {len(recent)}/{len(URLs)} buoys")
+if failed_stations:
+    print(f"No data ({len(failed_stations)}):")
+    for code, name, source, reason in failed_stations:
+        print(f"  - {name} ({code}, {source}): {reason}")
+else:
+    print("All buoys loaded successfully.")
+print("Map saved to buoys.html")
 
 webbrowser.open("buoys.html")
 
