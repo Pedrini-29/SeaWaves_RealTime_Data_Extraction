@@ -405,6 +405,85 @@ def fancy_html(row, conjunto, station_name=None, source_url=None):
 """.strip()
 
 
+def copernicus_card_html(row):
+    """Build a modern HTML card for Copernicus Marine buoy data, showing all available metrics."""
+    altura_signif = row.get("Altura Signif. del Oleaje (m)")
+    fecha = _clean_val(row.get("Fecha  (GMT)")) or "Sin fecha"
+    station_code = html_lib.escape(str(row["StationCode"]))
+    title = html_lib.escape(str(row.get("Station_Name") or f"Estación {station_code}").strip())
+    network = html_lib.escape(str(row.get("Network") or "Copernicus In Situ").strip())
+    source_url = _clean_val(row.get("SourceURL"))
+
+    accent, gradient, state_label = wave_theme(altura_signif)
+    hero_val = _fmt_metric(altura_signif, "", decimals=2)
+
+    candidate_stats = [
+        ("Altura máx. (Hmax)", _fmt_metric(row.get("Altura Máxima del Oleaje (m)"), " m", decimals=2)),
+        ("Periodo medio", _fmt_metric(row.get("Periodo Medio Tm02 (s)"), " s", decimals=1)),
+        ("Periodo de pico", _fmt_metric(row.get("Periodo de Pico (s)"), " s", decimals=1)),
+        ("Dir. media", _fmt_metric(row.get("Direcc. Media de Proced. (º)"), "°", decimals=0)),
+        ("Dir. pico", _fmt_metric(row.get("Direcc. de pico de proced. (º)"), "°", decimals=0)),
+        ("Temp. del mar", _fmt_metric(row.get("Temperatura del mar (°C)"), " °C", decimals=1)),
+        ("Presión", _fmt_metric(row.get("Presión atmosférica (hPa)"), " hPa", decimals=0)),
+    ]
+
+    viento = _clean_val(row.get("Viento (kt)"))
+    dir_viento = _clean_val(row.get("Dirección del viento"))
+    if viento is not None:
+        viento_fmt = _fmt_metric(viento, " kt", decimals=1)
+        wind_val = f"{viento_fmt} {dir_viento}".strip() if dir_viento else viento_fmt
+        candidate_stats.append(("Viento", wind_val))
+
+    stats = [(label, val) for label, val in candidate_stats if val != "—"]
+
+    grid_html = ""
+    if stats:
+        tiles = "".join(
+            f'<div class="buoy-stat">'
+            f'<div class="buoy-stat-label">{html_lib.escape(label)}</div>'
+            f'<div class="buoy-stat-value">{html_lib.escape(val)}</div>'
+            f'</div>'
+            for label, val in stats
+        )
+        grid_html = f'<div class="buoy-grid">{tiles}</div>'
+
+    lat_str = _fmt_metric(row.get("Latitude"), "°", decimals=3)
+    lon_str = _fmt_metric(row.get("Longitude"), "°", decimals=3)
+    link_html = (
+        f'<a class="buoy-link" href="{html_lib.escape(source_url)}" target="_blank" rel="noopener">Fuente &#8599;</a>'
+        if source_url
+        else ""
+    )
+    unit_html = '<span class="buoy-hero-unit">m</span>' if hero_val != "—" else ""
+
+    return f"""
+<div class="buoy-card">
+  <div class="buoy-header" style="background: {gradient};">
+    <div class="buoy-title">{title}</div>
+    <div class="buoy-meta">
+      <span class="buoy-source-pill">{network}</span>
+      <span>ID {station_code}</span>
+    </div>
+    <div class="buoy-time">{html_lib.escape(fecha)} GMT · Copernicus In Situ</div>
+  </div>
+  <div class="buoy-body">
+    <div class="buoy-hero">
+      <div>
+        <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>
+        <div class="buoy-hero-value">{html_lib.escape(hero_val)}{unit_html}</div>
+      </div>
+      <span class="buoy-state-badge" style="background: {accent};">{state_label}</span>
+    </div>
+    {grid_html}
+  </div>
+  <div class="buoy-footer">
+    <span>{lat_str}, {lon_str}</span>
+    {link_html}
+  </div>
+</div>
+""".strip()
+
+
 def c_width(conjunto):
     """Kept for backwards compatibility."""
     return 300
