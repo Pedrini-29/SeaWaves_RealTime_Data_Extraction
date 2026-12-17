@@ -4,15 +4,13 @@
 import pandas as pd
 
 #useful packages for making map data
-import branca
-
 import folium 
 from folium import Marker
 from folium.plugins import MarkerCluster
 
 #import neessary custom modules for data extractionand map design
 from extraction_functions import scraping_method
-from map_design_functions import fancy_html,marker_color,c_height,c_width
+from map_design_functions import fancy_html, marker_color, buoy_tooltip_html, POPUP_CSS
 
 #run map on web browser
 import webbrowser
@@ -132,72 +130,33 @@ recent_df=temp_list[0].T.reset_index()
 m_3 = folium.Map(location=[43.26,-2.93], zoom_start=4.5, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
     attr="Esri",)
 
-css = """
-<style>
-/* Popup container */
-.leaflet-popup-content-wrapper {
-    background: #ffffff !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    border-radius: 6px;
-}
-
-/* Popup arrow */
-.leaflet-popup-tip {
-    background: #ffffff !important;
-    box-shadow: none !important;
-}
-
-/* Popup content spacing */
-.leaflet-popup-content {
-    margin: 12px 16px 16px 16px;
-}
-
-/* Close button styling */
-.leaflet-popup-close-button {
-    display: block !important;
-    color: red !important;
-    font-size: 22px !important;
-    font-weight: bold;
-    top: 6px !important;
-    right: 8px !important;
-    width: 26px !important;
-    height: 26px !important;
-    line-height: 26px !important;
-    text-align: center;
-}
-
-/* Optional: hover effect for better UX */
-.leaflet-popup-close-button:hover {
-    color: darkred !important;
-    cursor: pointer;
-}
-</style>
-"""
-m_3.get_root().html.add_child(folium.Element(css))
-
-#make the popup close on a mouse click
-js = """
-<script>
-map.on('click', function () {
-    map.closePopup();
-});
-</script>
-"""
-
-m_3.get_root().html.add_child(folium.Element(js))
+m_3.get_root().html.add_child(folium.Element(POPUP_CSS))
 
 #data extraction
 for idx, row in recent_df.iterrows():
 
-    sign_wave=row['Altura Signif. del Oleaje (m)']
-    #print(df.loc[df["StationCode"]==row["StationCode"]]["Conjunto de datos"])
-    conjunto=df.loc[df["StationCode"]==row["StationCode"],"Conjunto de datos"].values[0]
-    html = fancy_html(row, conjunto)  # Pass recent_df to the function
-    iframe = branca.element.IFrame(html=html, width=c_width(conjunto), height=int(c_height(conjunto)))
-    popup = folium.Popup(iframe, parse_html=True)
+    sign_wave = row['Altura Signif. del Oleaje (m)']
+    station_meta = df.loc[df["StationCode"] == row["StationCode"]].iloc[0]
+    conjunto = station_meta["Conjunto de datos"]
+    station_name = station_meta["Station_Name"]
+    source_url = station_meta["URL"]
 
-    #if df.loc[df["StationCode"]==row["StationCode"],"Conjunto de datos"].isin(["REDCOS","REDEXT"]).any():
-    folium.Marker([row['Latitude'], row['Longitude']], popup=popup, icon=folium.Icon(color=marker_color(sign_wave),icon_color="white",icon="water",angle=0,prefix='fa')).add_to(m_3)
+    html = fancy_html(row, conjunto, station_name=station_name, source_url=source_url)
+    popup = folium.Popup(html, max_width=310)
+    tooltip = folium.Tooltip(
+        buoy_tooltip_html(station_name, sign_wave),
+        sticky=False,
+        direction="top",
+        offset=(0, -14),
+        class_name="buoy-tooltip",
+    )
+
+    folium.Marker(
+        [row['Latitude'], row['Longitude']],
+        popup=popup,
+        tooltip=tooltip,
+        icon=folium.Icon(color=marker_color(sign_wave), icon_color="white", icon="water", angle=0, prefix='fa'),
+    ).add_to(m_3)
                 
 m_3.save("buoys.html")
 

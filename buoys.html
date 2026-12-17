@@ -17,7 +17,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_e5b75fefdc01fd3e17ff12c8ac69d536 {
+                #map_eecdf631fd4b4ab0b44fe0c753669390 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -55,59 +55,213 @@
     
     
 <style>
-/* Popup container */
 .leaflet-popup-content-wrapper {
     background: #ffffff !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    border-radius: 6px;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+    overflow: hidden;
 }
 
-/* Popup arrow */
+.leaflet-popup-content {
+    margin: 0 !important;
+    width: auto !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: #0f172a;
+}
+
 .leaflet-popup-tip {
     background: #ffffff !important;
-    box-shadow: none !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
 }
 
-/* Popup content spacing */
-.leaflet-popup-content {
-    margin: 12px 16px 16px 16px;
-}
-
-/* Close button styling */
-.leaflet-popup-close-button {
-    display: block !important;
-    color: red !important;
-    font-size: 22px !important;
-    font-weight: bold;
-    top: 6px !important;
-    right: 8px !important;
-    width: 26px !important;
-    height: 26px !important;
-    line-height: 26px !important;
+.leaflet-container a.leaflet-popup-close-button {
+    top: 10px !important;
+    right: 10px !important;
+    width: 24px !important;
+    height: 24px !important;
+    line-height: 22px !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
     text-align: center;
+    padding: 0 !important;
+    transition: background 0.15s ease;
 }
 
-/* Optional: hover effect for better UX */
-.leaflet-popup-close-button:hover {
-    color: darkred !important;
-    cursor: pointer;
+.leaflet-container a.leaflet-popup-close-button:hover {
+    background: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+}
+
+.buoy-card {
+    width: 290px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.buoy-header {
+    padding: 13px 38px 12px 15px;
+    color: #ffffff;
+}
+
+.buoy-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.01em;
+}
+
+.buoy-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    opacity: 0.92;
+}
+
+.buoy-source-pill {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.buoy-time {
+    font-size: 11px;
+    opacity: 0.88;
+    margin-top: 5px;
+}
+
+.buoy-body {
+    padding: 12px 14px 10px 14px;
+}
+
+.buoy-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.buoy-hero-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.buoy-hero-value {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #0f172a;
+}
+
+.buoy-hero-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}
+
+.buoy-state-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.buoy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.buoy-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 9px;
+}
+
+.buoy-grid .buoy-stat:last-child:nth-child(odd) {
+    grid-column: span 2;
+}
+
+.buoy-stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.buoy-stat-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.buoy-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 10px 14px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.buoy-link {
+    color: #0284c7 !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.buoy-link:hover {
+    text-decoration: underline !important;
+}
+
+.leaflet-tooltip.buoy-tooltip {
+    background: rgba(15, 23, 42, 0.92);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+}
+
+.leaflet-tooltip-top.buoy-tooltip::before {
+    border-top-color: rgba(15, 23, 42, 0.92);
 }
 </style>
     
-<script>
-map.on('click', function () {
-    map.closePopup();
-});
-</script>
-    
-            <div class="folium-map" id="map_e5b75fefdc01fd3e17ff12c8ac69d536" ></div>
+            <div class="folium-map" id="map_eecdf631fd4b4ab0b44fe0c753669390" ></div>
         
 </body>
 <script>
     
     
-            var map_e5b75fefdc01fd3e17ff12c8ac69d536 = L.map(
-                "map_e5b75fefdc01fd3e17ff12c8ac69d536",
+            var map_eecdf631fd4b4ab0b44fe0c753669390 = L.map(
+                "map_eecdf631fd4b4ab0b44fe0c753669390",
                 {
                     center: [43.26, -2.93],
                     crs: L.CRS.EPSG3857,
@@ -124,7 +278,7 @@ map.on('click', function () {
 
         
     
-            var tile_layer_76887a9740af57f40b27f5bb62a47dfb = L.tileLayer(
+            var tile_layer_abeec6dc74efb5a0e6a294f87f50bed0 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -141,17 +295,17 @@ map.on('click', function () {
             );
         
     
-            tile_layer_76887a9740af57f40b27f5bb62a47dfb.addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            tile_layer_abeec6dc74efb5a0e6a294f87f50bed0.addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var marker_88a76685c2faf350bee8b4b90b6f025e = L.marker(
+            var marker_360b0392250037b12edaeb2baeba2d71 = L.marker(
                 [43.6309, -3.0261],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_4766b4ad3ae187da90015a7d91a2fcbd = L.AwesomeMarkers.icon(
+            var icon_18292063fd07fc4c112379eba1659cdc = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -162,34 +316,47 @@ map.on('click', function () {
             );
         
     
-        var popup_48312f2fc8bcd3b56ab8c23b2d2e0751 = L.popup({
-  "maxWidth": "100%",
+        var popup_291429d2f629578aabf1b529fd13b960 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_494e3d3a55af4cb5a73e8bf8d3cfdbcf = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjEzNiBQb3J0dXMgUkVERVhUPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjIuMjMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPm5hbiBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIG1lZGlhPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjI5My4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkRpci4gcGljbzwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4yOTUuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij43LjUgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBkZSBwaWNvPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEzLjI4IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+NDMuNjMwOTwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+LTMuMDI2MTwvdGQ+CjwvdHI+CjwvdHI+CjwvdGJvZHk+CjwvdGFibGU+CjwvaHRtbD4=" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_48312f2fc8bcd3b56ab8c23b2d2e0751.setContent(i_frame_494e3d3a55af4cb5a73e8bf8d3cfdbcf);
+                var html_7f1cad8c919b4889971b603ab9638241 = $(`<div id="html_7f1cad8c919b4889971b603ab9638241" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Bilbao-Vizcaya</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDEXT</span>       <span>ID 2136</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.23<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">—</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">294°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">293°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.3 s</div></div></div>   </div>   <div class="buoy-footer">     <span>43.631°, -3.026°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2136&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_291429d2f629578aabf1b529fd13b960.setContent(html_7f1cad8c919b4889971b603ab9638241);
             
         
 
-        marker_88a76685c2faf350bee8b4b90b6f025e.bindPopup(popup_48312f2fc8bcd3b56ab8c23b2d2e0751)
+        marker_360b0392250037b12edaeb2baeba2d71.bindPopup(popup_291429d2f629578aabf1b529fd13b960)
         ;
 
         
     
     
-                marker_88a76685c2faf350bee8b4b90b6f025e.setIcon(icon_4766b4ad3ae187da90015a7d91a2fcbd);
+            marker_360b0392250037b12edaeb2baeba2d71.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Bilbao-Vizcaya</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.23 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_360b0392250037b12edaeb2baeba2d71.setIcon(icon_18292063fd07fc4c112379eba1659cdc);
             
     
-            var marker_6356bc58659ecd9b1ca0936df6c11d9e = L.marker(
+            var marker_063235642dc8557cdd523065204e3c80 = L.marker(
                 [43.367, -3.0697],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_da9faf7f3f5d604d66711c80f5330f24 = L.AwesomeMarkers.icon(
+            var icon_342684d108ea296a10c35ce5b5023fd8 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -200,34 +367,47 @@ map.on('click', function () {
             );
         
     
-        var popup_03146bfb68dcd54af40f4033e8d24364 = L.popup({
-  "maxWidth": "100%",
+        var popup_22301cbdd23ddb06d0ef6e2adb747f9e = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_bf588a6621a3ba7b56febc3865762a47 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTEzNSBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuMTMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuNzIgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zMjAuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij43LjkgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBkZSBwaWNvPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjExLjggczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TGF0aXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij40My4zNjc8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPi0zLjA2OTc8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_03146bfb68dcd54af40f4033e8d24364.setContent(i_frame_bf588a6621a3ba7b56febc3865762a47);
+                var html_4533164b95aa49dc2281b118d5774e5e = $(`<div id="html_4533164b95aa49dc2281b118d5774e5e" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya Costera de Abra-Zierbena</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1135</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.13<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">1.72 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">32°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">11.8 s</div></div></div>   </div>   <div class="buoy-footer">     <span>43.367°, -3.07°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1135&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_22301cbdd23ddb06d0ef6e2adb747f9e.setContent(html_4533164b95aa49dc2281b118d5774e5e);
             
         
 
-        marker_6356bc58659ecd9b1ca0936df6c11d9e.bindPopup(popup_03146bfb68dcd54af40f4033e8d24364)
+        marker_063235642dc8557cdd523065204e3c80.bindPopup(popup_22301cbdd23ddb06d0ef6e2adb747f9e)
         ;
 
         
     
     
-                marker_6356bc58659ecd9b1ca0936df6c11d9e.setIcon(icon_da9faf7f3f5d604d66711c80f5330f24);
+            marker_063235642dc8557cdd523065204e3c80.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya Costera de Abra-Zierbena</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.13 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_063235642dc8557cdd523065204e3c80.setIcon(icon_342684d108ea296a10c35ce5b5023fd8);
             
     
-            var marker_c26206d24c530b62bbb8a07bfe866029 = L.marker(
+            var marker_b86003bce367f0b285dbe76065ffeb30 = L.marker(
                 [43.3629, -1.8889],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_8e7a42d5d83e2fab92270a8b4882a102 = L.AwesomeMarkers.icon(
+            var icon_cd8951b3271d616604277ff56fd01cbe = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -238,34 +418,47 @@ map.on('click', function () {
             );
         
     
-        var popup_c1c30fdb351187d4dad84801a371fedf = L.popup({
-  "maxWidth": "100%",
+        var popup_32cdc6eb51cba828f0bdfaacc3abb72d = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_e4cf0796d4eae7b0e063413fd041d813 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTEwMSBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuODcgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuNDcgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zMTEuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij43LjMgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBkZSBwaWNvPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEyLjcgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TGF0aXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij40My4zNjI5PC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4tMS44ODg5PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_c1c30fdb351187d4dad84801a371fedf.setContent(i_frame_e4cf0796d4eae7b0e063413fd041d813);
+                var html_195d7ca6deead6b752c94a8ff110e017 = $(`<div id="html_195d7ca6deead6b752c94a8ff110e017" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Pasaia II</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1101</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.87<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.47 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">311°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.3 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.7 s</div></div></div>   </div>   <div class="buoy-footer">     <span>43.363°, -1.889°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1101&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_32cdc6eb51cba828f0bdfaacc3abb72d.setContent(html_195d7ca6deead6b752c94a8ff110e017);
             
         
 
-        marker_c26206d24c530b62bbb8a07bfe866029.bindPopup(popup_c1c30fdb351187d4dad84801a371fedf)
+        marker_b86003bce367f0b285dbe76065ffeb30.bindPopup(popup_32cdc6eb51cba828f0bdfaacc3abb72d)
         ;
 
         
     
     
-                marker_c26206d24c530b62bbb8a07bfe866029.setIcon(icon_8e7a42d5d83e2fab92270a8b4882a102);
+            marker_b86003bce367f0b285dbe76065ffeb30.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Pasaia II</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.87 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_b86003bce367f0b285dbe76065ffeb30.setIcon(icon_cd8951b3271d616604277ff56fd01cbe);
             
     
-            var marker_85114de7b3fa4dc341b6eb1c2f19c8a9 = L.marker(
+            var marker_78cef3aa196d3b29578a7d4574c4bdf7 = L.marker(
                 [43.62, -5.66],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_e0b7abcc54d61312fa8348445e55b875 = L.AwesomeMarkers.icon(
+            var icon_2089131bcf2d4859d1e0876a390f5734 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -276,34 +469,47 @@ map.on('click', function () {
             );
         
     
-        var popup_4973e5991d51cb14b20be0a4f1711db0 = L.popup({
-  "maxWidth": "100%",
+        var popup_d58406ed643415f0754e0ea9010a1698 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_ac81bcaa8518b18da4a0bd34a15cc673 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTExNyBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuOCBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Mi45OSBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIG1lZGlhPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMyOS4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gbWVkaW8gKFRtMDIpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjcuOCBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTIuNSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjQzLjYyPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4tNS42NjwvdGQ+CjwvdHI+CjwvdHI+CjwvdGJvZHk+CjwvdGFibGU+CjwvaHRtbD4=" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_4973e5991d51cb14b20be0a4f1711db0.setContent(i_frame_ac81bcaa8518b18da4a0bd34a15cc673);
+                var html_4937c84b59e1418d70462990d185690a = $(`<div id="html_4937c84b59e1418d70462990d185690a" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Gijon</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1117</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.8<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.99 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">329°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.5 s</div></div></div>   </div>   <div class="buoy-footer">     <span>43.62°, -5.66°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1117&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_d58406ed643415f0754e0ea9010a1698.setContent(html_4937c84b59e1418d70462990d185690a);
             
         
 
-        marker_85114de7b3fa4dc341b6eb1c2f19c8a9.bindPopup(popup_4973e5991d51cb14b20be0a4f1711db0)
+        marker_78cef3aa196d3b29578a7d4574c4bdf7.bindPopup(popup_d58406ed643415f0754e0ea9010a1698)
         ;
 
         
     
     
-                marker_85114de7b3fa4dc341b6eb1c2f19c8a9.setIcon(icon_e0b7abcc54d61312fa8348445e55b875);
+            marker_78cef3aa196d3b29578a7d4574c4bdf7.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Gijon</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.8 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_78cef3aa196d3b29578a7d4574c4bdf7.setIcon(icon_2089131bcf2d4859d1e0876a390f5734);
             
     
-            var marker_c7d755d773ae5ec69832de5eb3a74a9f = L.marker(
+            var marker_ac6564dababed185bd6f5255255bee77 = L.marker(
                 [44.1201, -7.6495],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_240a8b25b967c2babb05b4828a7abdb6 = L.AwesomeMarkers.icon(
+            var icon_04f072eb83a847401dbf231a483cfe7a = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -314,34 +520,47 @@ map.on('click', function () {
             );
         
     
-        var popup_c05d58ba8b9b83a0fe7f237a2b00da39 = L.popup({
-  "maxWidth": "100%",
+        var popup_a51e4418d685bbd893920a8eeb01f371 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_f611265161c8487a02399635f89ca3ea = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjI0NCBQb3J0dXMgUkVERVhUPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuMTYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjQuOTcgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4yNzIuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Mjk4LjDCsDwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Ni4yNSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTMuMDkgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TGF0aXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij40NC4xMjAxPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4tNy42NDk1PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_c05d58ba8b9b83a0fe7f237a2b00da39.setContent(i_frame_f611265161c8487a02399635f89ca3ea);
+                var html_6be9b21fc3bad25f8a0242e0e6d28e78 = $(`<div id="html_6be9b21fc3bad25f8a0242e0e6d28e78" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Estaca de Bares</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDEXT</span>       <span>ID 2244</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">3.05<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">4.13 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">266°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">29°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">5.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.1 s</div></div></div>   </div>   <div class="buoy-footer">     <span>44.12°, -7.649°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2244&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_a51e4418d685bbd893920a8eeb01f371.setContent(html_6be9b21fc3bad25f8a0242e0e6d28e78);
             
         
 
-        marker_c7d755d773ae5ec69832de5eb3a74a9f.bindPopup(popup_c05d58ba8b9b83a0fe7f237a2b00da39)
+        marker_ac6564dababed185bd6f5255255bee77.bindPopup(popup_a51e4418d685bbd893920a8eeb01f371)
         ;
 
         
     
     
-                marker_c7d755d773ae5ec69832de5eb3a74a9f.setIcon(icon_240a8b25b967c2babb05b4828a7abdb6);
+            marker_ac6564dababed185bd6f5255255bee77.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Estaca de Bares</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">3.05 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_ac6564dababed185bd6f5255255bee77.setIcon(icon_04f072eb83a847401dbf231a483cfe7a);
             
     
-            var marker_f960476f8d7935c4d19c357bd91124e6 = L.marker(
+            var marker_b9741dc78d619a4854170ad6d4c67c35 = L.marker(
                 [43.35, -8.55],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_2d4d536473169238e62aadb35953417c = L.AwesomeMarkers.icon(
+            var icon_37f48304eb386307775b51316ec0bf3c = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -352,34 +571,47 @@ map.on('click', function () {
             );
         
     
-        var popup_6a1d96da55f57909fe01c75b8209f27b = L.popup({
-  "maxWidth": "100%",
+        var popup_a90130497541b95f96397731c63daba4 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_fad932bc82a19f7aaa2bf827bab43917 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTIzOSBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjIuMTMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuNjMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zMTcuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij43LjUgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBkZSBwaWNvPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEzLjIgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TGF0aXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij40My4zNTwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+LTguNTU8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_6a1d96da55f57909fe01c75b8209f27b.setContent(i_frame_fad932bc82a19f7aaa2bf827bab43917);
+                var html_e1dcaa91433a8148c05fa24852a2e2cc = $(`<div id="html_e1dcaa91433a8148c05fa24852a2e2cc" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Langosteira II</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1239</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.13<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.63 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">317°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.2 s</div></div></div>   </div>   <div class="buoy-footer">     <span>43.35°, -8.55°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1239&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_a90130497541b95f96397731c63daba4.setContent(html_e1dcaa91433a8148c05fa24852a2e2cc);
             
         
 
-        marker_f960476f8d7935c4d19c357bd91124e6.bindPopup(popup_6a1d96da55f57909fe01c75b8209f27b)
+        marker_b9741dc78d619a4854170ad6d4c67c35.bindPopup(popup_a90130497541b95f96397731c63daba4)
         ;
 
         
     
     
-                marker_f960476f8d7935c4d19c357bd91124e6.setIcon(icon_2d4d536473169238e62aadb35953417c);
+            marker_b9741dc78d619a4854170ad6d4c67c35.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Langosteira II</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.13 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_b9741dc78d619a4854170ad6d4c67c35.setIcon(icon_37f48304eb386307775b51316ec0bf3c);
             
     
-            var marker_fbfdea08f1d7c3dde9390b412bad01f2 = L.marker(
+            var marker_4a3dba29f126ac053e07b8c94d4dae44 = L.marker(
                 [42.1177, -9.4293],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_73597b8d4bb6a156a46e71b4eba0fb89 = L.AwesomeMarkers.icon(
+            var icon_c82219c7d2c73cee252afb45b6714be2 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -390,34 +622,47 @@ map.on('click', function () {
             );
         
     
-        var popup_b77fb965227f91e5cd094a1b2c0c4760 = L.popup({
-  "maxWidth": "100%",
+        var popup_17ec956b8efbd93aede330c5800c13f8 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_976dcffecf4a9efc1b73605e72af4a83 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjI0OCBQb3J0dXMgUkVERVhUPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjIuNDYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuNTYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zMDEuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MzIxLjDCsDwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Ny4wMyBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTIuNSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjQyLjExNzc8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPi05LjQyOTM8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_b77fb965227f91e5cd094a1b2c0c4760.setContent(i_frame_976dcffecf4a9efc1b73605e72af4a83);
+                var html_664bf5180f0724bd8f279953a3fe4774 = $(`<div id="html_664bf5180f0724bd8f279953a3fe4774" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Cabo Silleiro</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDEXT</span>       <span>ID 2248</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.81<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.75 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">295°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">315°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">6.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.7 s</div></div></div>   </div>   <div class="buoy-footer">     <span>42.118°, -9.429°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2248&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_17ec956b8efbd93aede330c5800c13f8.setContent(html_664bf5180f0724bd8f279953a3fe4774);
             
         
 
-        marker_fbfdea08f1d7c3dde9390b412bad01f2.bindPopup(popup_b77fb965227f91e5cd094a1b2c0c4760)
+        marker_4a3dba29f126ac053e07b8c94d4dae44.bindPopup(popup_17ec956b8efbd93aede330c5800c13f8)
         ;
 
         
     
     
-                marker_fbfdea08f1d7c3dde9390b412bad01f2.setIcon(icon_73597b8d4bb6a156a46e71b4eba0fb89);
+            marker_4a3dba29f126ac053e07b8c94d4dae44.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Cabo Silleiro</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.81 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_4a3dba29f126ac053e07b8c94d4dae44.setIcon(icon_c82219c7d2c73cee252afb45b6714be2);
             
     
-            var marker_30e502c21ffc69efb30b89fd817953b0 = L.marker(
+            var marker_a067c858ceb12b36e65f4351cb0fa0a0 = L.marker(
                 [35.9, -5.33],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_c7e4615ebc961643c7780ad78c6736f1 = L.AwesomeMarkers.icon(
+            var icon_4d17803be846bcc92d992fbc4ef7dcaa = L.AwesomeMarkers.icon(
                 {
   "markerColor": "gray",
   "iconColor": "white",
@@ -428,34 +673,47 @@ map.on('click', function () {
             );
         
     
-        var popup_2d78ae6525c36554ae9c13b8c411e65e = L.popup({
-  "maxWidth": "100%",
+        var popup_0f3d9f28a9587b3d51ca66ac61db03cd = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_8528b37ea00bbbbe0da808f89820fd75 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTUxMiBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuMzMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuNSBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIG1lZGlhPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMxOC4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gbWVkaW8gKFRtMDIpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjIuNyBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+NC4wIHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MzUuOTwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+LTUuMzM8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_2d78ae6525c36554ae9c13b8c411e65e.setContent(i_frame_8528b37ea00bbbbe0da808f89820fd75);
+                var html_d1e6268399a0d4f2403a7a461590f5d7 = $(`<div id="html_d1e6268399a0d4f2403a7a461590f5d7" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #475569, #64748b);">     <div class="buoy-title">Boya de Ceuta</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1512</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.33<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #64748b;">Calma</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.5 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">318°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">2.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">4 s</div></div></div>   </div>   <div class="buoy-footer">     <span>35.9°, -5.33°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1512&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_0f3d9f28a9587b3d51ca66ac61db03cd.setContent(html_d1e6268399a0d4f2403a7a461590f5d7);
             
         
 
-        marker_30e502c21ffc69efb30b89fd817953b0.bindPopup(popup_2d78ae6525c36554ae9c13b8c411e65e)
+        marker_a067c858ceb12b36e65f4351cb0fa0a0.bindPopup(popup_0f3d9f28a9587b3d51ca66ac61db03cd)
         ;
 
         
     
     
-                marker_30e502c21ffc69efb30b89fd817953b0.setIcon(icon_c7e4615ebc961643c7780ad78c6736f1);
+            marker_a067c858ceb12b36e65f4351cb0fa0a0.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span><span>Boya de Ceuta</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.33 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_a067c858ceb12b36e65f4351cb0fa0a0.setIcon(icon_4d17803be846bcc92d992fbc4ef7dcaa);
             
     
-            var marker_dc1b635aa752848bda3918ad1c221942 = L.marker(
+            var marker_9bd1e5067808dff521a7c0f0514985ee = L.marker(
                 [35.3193, -2.9438],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_dbaf65c63fb2fb6ab0b33906a99951a4 = L.AwesomeMarkers.icon(
+            var icon_8d516c6b3bf4d31b13acb67b956fb8a2 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "gray",
   "iconColor": "white",
@@ -466,34 +724,47 @@ map.on('click', function () {
             );
         
     
-        var popup_23298744ef3770dba01c62df6c1820d4 = L.popup({
-  "maxWidth": "100%",
+        var popup_b396eeacae0219187f1bf30e7368d3c0 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_80d9bf8c4165ec6bfef55ef0f21fbc6b = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTU2MCBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuMjMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuMzcgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4yMy4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gbWVkaW8gKFRtMDIpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuMSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Ni43IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MzUuMzE5MzwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+LTIuOTQzODwvdGQ+CjwvdHI+CjwvdHI+CjwvdGJvZHk+CjwvdGFibGU+CjwvaHRtbD4=" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_23298744ef3770dba01c62df6c1820d4.setContent(i_frame_80d9bf8c4165ec6bfef55ef0f21fbc6b);
+                var html_2311026dd5b3520ec8a0065a8ad55779 = $(`<div id="html_2311026dd5b3520ec8a0065a8ad55779" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #475569, #64748b);">     <div class="buoy-title">Boya de Melilla</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1560</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.23<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #64748b;">Calma</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.37 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">23°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">3.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">6.7 s</div></div></div>   </div>   <div class="buoy-footer">     <span>35.319°, -2.944°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1560&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_b396eeacae0219187f1bf30e7368d3c0.setContent(html_2311026dd5b3520ec8a0065a8ad55779);
             
         
 
-        marker_dc1b635aa752848bda3918ad1c221942.bindPopup(popup_23298744ef3770dba01c62df6c1820d4)
+        marker_9bd1e5067808dff521a7c0f0514985ee.bindPopup(popup_b396eeacae0219187f1bf30e7368d3c0)
         ;
 
         
     
     
-                marker_dc1b635aa752848bda3918ad1c221942.setIcon(icon_dbaf65c63fb2fb6ab0b33906a99951a4);
+            marker_9bd1e5067808dff521a7c0f0514985ee.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span><span>Boya de Melilla</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.23 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_9bd1e5067808dff521a7c0f0514985ee.setIcon(icon_8d516c6b3bf4d31b13acb67b956fb8a2);
             
     
-            var marker_a4fcd5785c7ba4226e6e04f88997474f = L.marker(
+            var marker_009efba42f4860dab03ba6887805aff1 = L.marker(
                 [28.1797, -15.8179],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_efde8906530ff872bdf4a02be5a0664a = L.AwesomeMarkers.icon(
+            var icon_e8ebdca058d0dc294d41812162bc0ec4 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -504,34 +775,47 @@ map.on('click', function () {
             );
         
     
-        var popup_d6e08e6df5fe434226cefc436ac4f894 = L.popup({
-  "maxWidth": "100%",
+        var popup_c6a67c3978e3ab35f993ee9332e4767c = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_cb0c10ef222068b20b5b8a772919b32b = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjQ0MiBQb3J0dXMgUkVERVhUPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuMjkgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjIuMTYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zNTYuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MzUyLjDCsDwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+Ny41IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gZGUgcGljbzwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4xNC40NSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjI4LjE3OTc8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPi0xNS44MTc5PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_d6e08e6df5fe434226cefc436ac4f894.setContent(i_frame_cb0c10ef222068b20b5b8a772919b32b);
+                var html_508251f57721e7f4b35dc4d34bc7bf28 = $(`<div id="html_508251f57721e7f4b35dc4d34bc7bf28" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Gran Canaria</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDEXT</span>       <span>ID 2442</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.29<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">1.97 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">356°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">352°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">14.1 s</div></div></div>   </div>   <div class="buoy-footer">     <span>28.18°, -15.818°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2442&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_c6a67c3978e3ab35f993ee9332e4767c.setContent(html_508251f57721e7f4b35dc4d34bc7bf28);
             
         
 
-        marker_a4fcd5785c7ba4226e6e04f88997474f.bindPopup(popup_d6e08e6df5fe434226cefc436ac4f894)
+        marker_009efba42f4860dab03ba6887805aff1.bindPopup(popup_c6a67c3978e3ab35f993ee9332e4767c)
         ;
 
         
     
     
-                marker_a4fcd5785c7ba4226e6e04f88997474f.setIcon(icon_efde8906530ff872bdf4a02be5a0664a);
+            marker_009efba42f4860dab03ba6887805aff1.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Gran Canaria</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.29 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_009efba42f4860dab03ba6887805aff1.setIcon(icon_e8ebdca058d0dc294d41812162bc0ec4);
             
     
-            var marker_a6f07f0ba9e011001e84762f81eeb8b5 = L.marker(
+            var marker_7fe771a7d325cb7cedf70612064c0a98 = L.marker(
                 [28.05, -15.4],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_2d41bd4c235b881e2e021984d6fddda7 = L.AwesomeMarkers.icon(
+            var icon_dec1a41dcc0832d6b1307c07ab586657 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -542,34 +826,47 @@ map.on('click', function () {
             );
         
     
-        var popup_0041a0c0dc31da1337fbc5fff9e98256 = L.popup({
-  "maxWidth": "100%",
+        var popup_0ccb73419d526ff2e58074a91fcaf4e4 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_c32cf480f4c32be19436e7a23067bed0 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTQxNCBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuNTkgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuODMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij40MC4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gbWVkaW8gKFRtMDIpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuOSBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTUuMyBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjI4LjA1PC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4tMTUuNDwvdGQ+CjwvdHI+CjwvdHI+CjwvdGJvZHk+CjwvdGFibGU+CjwvaHRtbD4=" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_0041a0c0dc31da1337fbc5fff9e98256.setContent(i_frame_c32cf480f4c32be19436e7a23067bed0);
+                var html_4ba802d83f5a4356189d13743d8b0ffe = $(`<div id="html_4ba802d83f5a4356189d13743d8b0ffe" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">     <div class="buoy-title">Boya de Las Palmas Este</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1414</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.59<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #0284c7;">Suave</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.83 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">4°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">3.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">15.3 s</div></div></div>   </div>   <div class="buoy-footer">     <span>28.05°, -15.4°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1414&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_0ccb73419d526ff2e58074a91fcaf4e4.setContent(html_4ba802d83f5a4356189d13743d8b0ffe);
             
         
 
-        marker_a6f07f0ba9e011001e84762f81eeb8b5.bindPopup(popup_0041a0c0dc31da1337fbc5fff9e98256)
+        marker_7fe771a7d325cb7cedf70612064c0a98.bindPopup(popup_0ccb73419d526ff2e58074a91fcaf4e4)
         ;
 
         
     
     
-                marker_a6f07f0ba9e011001e84762f81eeb8b5.setIcon(icon_2d41bd4c235b881e2e021984d6fddda7);
+            marker_7fe771a7d325cb7cedf70612064c0a98.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block;"></span><span>Boya de Las Palmas Este</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.59 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_7fe771a7d325cb7cedf70612064c0a98.setIcon(icon_dec1a41dcc0832d6b1307c07ab586657);
             
     
-            var marker_cc4b0934e85b465937db4f72c1d02b61 = L.marker(
+            var marker_b8a397f2b594bbf1fdd8da2f05c2169e = L.marker(
                 [28.4648, -16.239],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_a4cbfa6cb139a9b6e7d617f8b085e413 = L.AwesomeMarkers.icon(
+            var icon_10acfbe7e184bd4b75213b39b9617294 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -580,34 +877,47 @@ map.on('click', function () {
             );
         
     
-        var popup_177d292be5092123f53c09570d49a133 = L.popup({
-  "maxWidth": "100%",
+        var popup_18488dbbee1bb2195684ecf749f95764 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_274de92a0aaab07a8e82ddbbc5c80dc3 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMTQyMSBQb3J0dXMgUkVEQ09TPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuNzUgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjEuMTggbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij42OC4wwrA8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gbWVkaW8gKFRtMDIpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjMuNCBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIGRlIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTMuOCBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjI4LjQ2NDg8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPi0xNi4yMzk8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="240"></iframe>`)[0];
-                popup_177d292be5092123f53c09570d49a133.setContent(i_frame_274de92a0aaab07a8e82ddbbc5c80dc3);
+                var html_bc658c1835f2ad5b3f6fc4ad56aec638 = $(`<div id="html_bc658c1835f2ad5b3f6fc4ad56aec638" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">     <div class="buoy-title">Boya de Santa Cruz de Tenerife</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDCOS</span>       <span>ID 1421</span>     </div>     <div class="buoy-time">2026-12-17 16:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.75<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #0284c7;">Suave</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">1.18 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">68°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">3.4 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.8 s</div></div></div>   </div>   <div class="buoy-footer">     <span>28.465°, -16.239°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1421&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_18488dbbee1bb2195684ecf749f95764.setContent(html_bc658c1835f2ad5b3f6fc4ad56aec638);
             
         
 
-        marker_cc4b0934e85b465937db4f72c1d02b61.bindPopup(popup_177d292be5092123f53c09570d49a133)
+        marker_b8a397f2b594bbf1fdd8da2f05c2169e.bindPopup(popup_18488dbbee1bb2195684ecf749f95764)
         ;
 
         
     
     
-                marker_cc4b0934e85b465937db4f72c1d02b61.setIcon(icon_a4cbfa6cb139a9b6e7d617f8b085e413);
+            marker_b8a397f2b594bbf1fdd8da2f05c2169e.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block;"></span><span>Boya de Santa Cruz de Tenerife</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.75 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_b8a397f2b594bbf1fdd8da2f05c2169e.setIcon(icon_10acfbe7e184bd4b75213b39b9617294);
             
     
-            var marker_5b9621135930087402b2ae1a19918e5d = L.marker(
+            var marker_349fb13640cd997617945a2af0a92bb8 = L.marker(
                 [27.9966, -16.6144],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_c505e4e7fe0f3dd61631422fae8990c7 = L.AwesomeMarkers.icon(
+            var icon_5d997874facb4846db5df14248d9ec56 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "gray",
   "iconColor": "white",
@@ -618,34 +928,47 @@ map.on('click', function () {
             );
         
     
-        var popup_3ac3b88bcae997fb0e9c5b679df07706 = L.popup({
-  "maxWidth": "100%",
+        var popup_62f8bf1b5937062055017c693742613e = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_2743cc9199bf111aacb59472f956b95f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTY6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjQ0NiBQb3J0dXMgUkVERVhUPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuMzUgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIG3DoXhpbWEgKEhtYXgpPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjAuNTMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RGlyLiBtZWRpYTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4xMTcuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5EaXIuIHBpY288L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+OTMuMMKwPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zLjc1IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlBlcmlvZG8gZGUgcGljbzwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4zLjkxIHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MjcuOTk2NjwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+LTE2LjYxNDQ8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_3ac3b88bcae997fb0e9c5b679df07706.setContent(i_frame_2743cc9199bf111aacb59472f956b95f);
+                var html_c521dfcc0a78deabfa3d2792677ff054 = $(`<div id="html_c521dfcc0a78deabfa3d2792677ff054" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #475569, #64748b);">     <div class="buoy-title">Boya de Tenerife Sur</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus · REDEXT</span>       <span>ID 2446</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.47<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #64748b;">Calma</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.56 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">96°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">93°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">3.3 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">3.7 s</div></div></div>   </div>   <div class="buoy-footer">     <span>27.997°, -16.614°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2446&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_62f8bf1b5937062055017c693742613e.setContent(html_c521dfcc0a78deabfa3d2792677ff054);
             
         
 
-        marker_5b9621135930087402b2ae1a19918e5d.bindPopup(popup_3ac3b88bcae997fb0e9c5b679df07706)
+        marker_349fb13640cd997617945a2af0a92bb8.bindPopup(popup_62f8bf1b5937062055017c693742613e)
         ;
 
         
     
     
-                marker_5b9621135930087402b2ae1a19918e5d.setIcon(icon_c505e4e7fe0f3dd61631422fae8990c7);
+            marker_349fb13640cd997617945a2af0a92bb8.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span><span>Boya de Tenerife Sur</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.47 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_349fb13640cd997617945a2af0a92bb8.setIcon(icon_5d997874facb4846db5df14248d9ec56);
             
     
-            var marker_4d75815806a58bacc675ae03f7ce0b7a = L.marker(
+            var marker_9209457b857305052048503ba6860cbd = L.marker(
                 [47.55, -8.47],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_bd2ef1b7ba7a86b078a0a374e53e539e = L.AwesomeMarkers.icon(
+            var icon_8f169b024122c1f9d222edea980822ea = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -656,34 +979,47 @@ map.on('click', function () {
             );
         
     
-        var popup_2a8b27a604d7d5fefe502c85b38f9453 = L.popup({
-  "maxWidth": "100%",
+        var popup_6d5e3563a330c092b84b6213be6c7589 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_4684a93e42436004bfac3cfcf8636a0a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTU6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMzIxNjMgTWV0T2ZmaWNlPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjQuNiBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5QZXJpb2RvIG1lZGlvIChUbTAyKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij43IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlRlbXBlcmF0dXJhIG1hcjwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4xNCDCsEM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+NDcuNTU8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPi04LjQ3PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="315" style="border:none !important;" height="195"></iframe>`)[0];
-                popup_2a8b27a604d7d5fefe502c85b38f9453.setContent(i_frame_4684a93e42436004bfac3cfcf8636a0a);
+                var html_5efe0ae51e3255d420429a42c3172b9e = $(`<div id="html_5efe0ae51e3255d420429a42c3172b9e" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">     <div class="buoy-title">Boya Brittany</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Met Office</span>       <span>ID 32163</span>     </div>     <div class="buoy-time">2026-12-17 15:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">4.6<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #dc2626;">Muy alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">33 kt S</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">996 hPa</div></div></div>   </div>   <div class="buoy-footer">     <span>47.55°, -8.47°</span>     <a class="buoy-link" href="https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gb3yx" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_6d5e3563a330c092b84b6213be6c7589.setContent(html_5efe0ae51e3255d420429a42c3172b9e);
             
         
 
-        marker_4d75815806a58bacc675ae03f7ce0b7a.bindPopup(popup_2a8b27a604d7d5fefe502c85b38f9453)
+        marker_9209457b857305052048503ba6860cbd.bindPopup(popup_6d5e3563a330c092b84b6213be6c7589)
         ;
 
         
     
     
-                marker_4d75815806a58bacc675ae03f7ce0b7a.setIcon(icon_bd2ef1b7ba7a86b078a0a374e53e539e);
+            marker_9209457b857305052048503ba6860cbd.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span><span>Boya Brittany</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">4.6 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_9209457b857305052048503ba6860cbd.setIcon(icon_8f169b024122c1f9d222edea980822ea);
             
     
-            var marker_caa5fc70d66091c36c1a84d8646ba29c = L.marker(
+            var marker_1fe7e0c661d1f0abfd5a8300a0b55762 = L.marker(
                 [51.13, -10.33],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_26e519f9710da30c924787328171c478 = L.AwesomeMarkers.icon(
+            var icon_3e5166c468149381c6946927e87fbd15 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -694,34 +1030,47 @@ map.on('click', function () {
             );
         
     
-        var popup_cc41d2ff768526989c90d71534af8a58 = L.popup({
-  "maxWidth": "100%",
+        var popup_0efbdf0473e41fa5f8809a47da248876 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_a0a2ad8d05eabe0ddd381821414ae1c2 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMTU6MDA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogMjIwOTIgTWV0T2ZmaWNlPC9oNT4KPC9oZWFkPgo8dGFibGUgc3R5bGU9ImhlaWdodDogMTAwJTsgd2lkdGg6IDMwMHB4OyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyI+Cjx0Ym9keT4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgc2lnbmlmaWNhdGl2YSAoSG8pPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjUuMTYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+OCBzPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5UZW1wZXJhdHVyYSBtYXI8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7IHRleHQtYWxpZ246Y2VudGVyOyI+MTIgwrBDPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3OyB0ZXh0LWFsaWduOmNlbnRlcjsiPjUxLjEzPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzsgdGV4dC1hbGlnbjpjZW50ZXI7Ij4tMTAuMzM8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="315" style="border:none !important;" height="195"></iframe>`)[0];
-                popup_cc41d2ff768526989c90d71534af8a58.setContent(i_frame_a0a2ad8d05eabe0ddd381821414ae1c2);
+                var html_184915c586c0122ca6d20270943cdbd3 = $(`<div id="html_184915c586c0122ca6d20270943cdbd3" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">     <div class="buoy-title">Boya M3 SW of Mizen Head-MI</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Met Office</span>       <span>ID 22092</span>     </div>     <div class="buoy-time">2026-12-17 15:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">5.16<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #dc2626;">Muy alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">12 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">21 kt WNW</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">987 hPa</div></div></div>   </div>   <div class="buoy-footer">     <span>51.13°, -10.33°</span>     <a class="buoy-link" href="https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gc0du" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_0efbdf0473e41fa5f8809a47da248876.setContent(html_184915c586c0122ca6d20270943cdbd3);
             
         
 
-        marker_caa5fc70d66091c36c1a84d8646ba29c.bindPopup(popup_cc41d2ff768526989c90d71534af8a58)
+        marker_1fe7e0c661d1f0abfd5a8300a0b55762.bindPopup(popup_0efbdf0473e41fa5f8809a47da248876)
         ;
 
         
     
     
-                marker_caa5fc70d66091c36c1a84d8646ba29c.setIcon(icon_26e519f9710da30c924787328171c478);
+            marker_1fe7e0c661d1f0abfd5a8300a0b55762.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span><span>Boya M3 SW of Mizen Head-MI</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">5.16 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_1fe7e0c661d1f0abfd5a8300a0b55762.setIcon(icon_3e5166c468149381c6946927e87fbd15);
             
     
-            var marker_d00723b2c6b4215867411b8f2a4038f4 = L.marker(
+            var marker_ae888ee004d1416a58f047897a319eb0 = L.marker(
                 [43.403, -1.6766],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_f9099e7f9b8389f455bf9e7a95bbefdc = L.AwesomeMarkers.icon(
+            var icon_7158cf9ce975ab30ebe4f3474cb33f54 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -732,34 +1081,47 @@ map.on('click', function () {
             );
         
     
-        var popup_cd7b1086a78f9eb08c022e5915e7374c = L.popup({
-  "maxWidth": "100%",
+        var popup_99416c155ba3ac08058bc7ab1f97d843 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_c521ce29704ca85923a6d04bc37a620d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA3OSBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEuNyBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4yLjcgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4xMS40IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkVuZXJnw61hIGRlbCBvbGVhamU8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij43Mzcga0o8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlRlbXBlcmF0dXJhIG1hcjwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjE0LjcgwrBDPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+NDMuNDAzPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPi0xLjY3NjY8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_cd7b1086a78f9eb08c022e5915e7374c.setContent(i_frame_c521ce29704ca85923a6d04bc37a620d);
+                var html_43f1e410f7237a1aec93c21141f4530f = $(`<div id="html_43f1e410f7237a1aec93c21141f4530f" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Saint-Jean-de-Luz</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200079</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.8<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.8 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">11.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">798 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.6 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.403°, -1.677°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/saint-jean-de-luz" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_99416c155ba3ac08058bc7ab1f97d843.setContent(html_43f1e410f7237a1aec93c21141f4530f);
             
         
 
-        marker_d00723b2c6b4215867411b8f2a4038f4.bindPopup(popup_cd7b1086a78f9eb08c022e5915e7374c)
+        marker_ae888ee004d1416a58f047897a319eb0.bindPopup(popup_99416c155ba3ac08058bc7ab1f97d843)
         ;
 
         
     
     
-                marker_d00723b2c6b4215867411b8f2a4038f4.setIcon(icon_f9099e7f9b8389f455bf9e7a95bbefdc);
+            marker_ae888ee004d1416a58f047897a319eb0.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Saint-Jean-de-Luz</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.8 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_ae888ee004d1416a58f047897a319eb0.setIcon(icon_7158cf9ce975ab30ebe4f3474cb33f54);
             
     
-            var marker_32035f7e7e83bdaa6a8ef30e96a6d913 = L.marker(
+            var marker_6c7e9ac907a5c208ffa3e85d40bb3990 = L.marker(
                 [43.53, -1.614],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_50f2123a167de01031262455dcb52631 = L.AwesomeMarkers.icon(
+            var icon_591bd9bb20c99cbdcd3ff4ac2e5b24f8 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -770,34 +1132,47 @@ map.on('click', function () {
             );
         
     
-        var popup_90295d8dfe2084d86d3b0ef479ac1e43 = L.popup({
-  "maxWidth": "100%",
+        var popup_3e03a3ce7d96dda4cd1e089c5f80d7bc = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_cac549c6a1612912ec304bf2cd653634 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA2NiBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEuOSBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4zLjIgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4xMC45IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkVuZXJnw61hIGRlbCBvbGVhamU8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij44NDIga0o8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlRlbXBlcmF0dXJhIG1hcjwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjE0LjIgwrBDPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+NDMuNTM8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LTEuNjE0PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_90295d8dfe2084d86d3b0ef479ac1e43.setContent(i_frame_cac549c6a1612912ec304bf2cd653634);
+                var html_3f04ac17f95b3af69f4d122f286b9798 = $(`<div id="html_3f04ac17f95b3af69f4d122f286b9798" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Anglet</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200066</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.9<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">11.4 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">921 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.2 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.53°, -1.614°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/anglet" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_3e03a3ce7d96dda4cd1e089c5f80d7bc.setContent(html_3f04ac17f95b3af69f4d122f286b9798);
             
         
 
-        marker_32035f7e7e83bdaa6a8ef30e96a6d913.bindPopup(popup_90295d8dfe2084d86d3b0ef479ac1e43)
+        marker_6c7e9ac907a5c208ffa3e85d40bb3990.bindPopup(popup_3e03a3ce7d96dda4cd1e089c5f80d7bc)
         ;
 
         
     
     
-                marker_32035f7e7e83bdaa6a8ef30e96a6d913.setIcon(icon_50f2123a167de01031262455dcb52631);
+            marker_6c7e9ac907a5c208ffa3e85d40bb3990.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Anglet</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.9 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_6c7e9ac907a5c208ffa3e85d40bb3990.setIcon(icon_591bd9bb20c99cbdcd3ff4ac2e5b24f8);
             
     
-            var marker_621dcf13f82ccce92c40e3811e9920fd = L.marker(
+            var marker_a3810f7a972e9896c077425cfa0fe2d4 = L.marker(
                 [44.6503, -1.4478],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_3596fde7e55cf19ec0b48c6d69cc25fe = L.AwesomeMarkers.icon(
+            var icon_152b451f8f70466e8886f472305438ce = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -808,34 +1183,47 @@ map.on('click', function () {
             );
         
     
-        var popup_19d9f1be3b3d4b9bb6c53c610e4433d5 = L.popup({
-  "maxWidth": "100%",
+        var popup_921889dcfe8dccafe35207565161db88 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_e0a85e9fec0f7910e8f580a9b0492f2c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA2NCBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjIuMiBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4zLjYgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4xMC4xIHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkVuZXJnw61hIGRlbCBvbGVhamU8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij45Njkga0o8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlRlbXBlcmF0dXJhIG1hcjwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjE1LjEgwrBDPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+NDQuNjUwMzwvdGQ+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+TG9uZ2l0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4tMS40NDc4PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_19d9f1be3b3d4b9bb6c53c610e4433d5.setContent(i_frame_e0a85e9fec0f7910e8f580a9b0492f2c);
+                var html_9848346413221c4d1eafd6f8985ea47e = $(`<div id="html_9848346413221c4d1eafd6f8985ea47e" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Buoy Cap Ferret</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200064</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.1<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">10.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">900 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15.1 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>44.65°, -1.448°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/cap-ferret" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_921889dcfe8dccafe35207565161db88.setContent(html_9848346413221c4d1eafd6f8985ea47e);
             
         
 
-        marker_621dcf13f82ccce92c40e3811e9920fd.bindPopup(popup_19d9f1be3b3d4b9bb6c53c610e4433d5)
+        marker_a3810f7a972e9896c077425cfa0fe2d4.bindPopup(popup_921889dcfe8dccafe35207565161db88)
         ;
 
         
     
     
-                marker_621dcf13f82ccce92c40e3811e9920fd.setIcon(icon_3596fde7e55cf19ec0b48c6d69cc25fe);
+            marker_a3810f7a972e9896c077425cfa0fe2d4.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Buoy Cap Ferret</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.1 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_a3810f7a972e9896c077425cfa0fe2d4.setIcon(icon_152b451f8f70466e8886f472305438ce);
             
     
-            var marker_c4a5c256e62ce7d366eaf5cfb59fa4b5 = L.marker(
+            var marker_3edfbc2b7bc3fe0f31aa928819077a2f = L.marker(
                 [46.8332, -2.295],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_079bad10d19f74af1907ac9f21763740 = L.AwesomeMarkers.icon(
+            var icon_4e4480eaf057c588377a0ecb5cc15339 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -846,34 +1234,47 @@ map.on('click', function () {
             );
         
     
-        var popup_814e7738271d3c0d0f87cd4e4101e60a = L.popup({
-  "maxWidth": "100%",
+        var popup_22aa5cafbb3ea397b5a35bba72d972f2 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_27c09d10ace53eb5139ac84b60bc37a8 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA2NyBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEuMyBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4yLjAgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij45LjIgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RW5lcmfDrWEgZGVsIG9sZWFqZTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjI4MSBrSjwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+VGVtcGVyYXR1cmEgbWFyPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LSDCsEM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40Ni44MzMyPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPi0yLjI5NTwvdGQ+CjwvdHI+CjwvdHI+CjwvdGJvZHk+CjwvdGFibGU+CjwvaHRtbD4=" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_814e7738271d3c0d0f87cd4e4101e60a.setContent(i_frame_27c09d10ace53eb5139ac84b60bc37a8);
+                var html_c795b0f5efd988026dc91b0edd0a85de = $(`<div id="html_c795b0f5efd988026dc91b0edd0a85de" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Ile d&#x27;Yeu Nord</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200067</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.2<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">8.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">204 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">- °C</div></div></div>   </div>   <div class="buoy-footer">     <span>46.833°, -2.295°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/ile-d-yeu-nord" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_22aa5cafbb3ea397b5a35bba72d972f2.setContent(html_c795b0f5efd988026dc91b0edd0a85de);
             
         
 
-        marker_c4a5c256e62ce7d366eaf5cfb59fa4b5.bindPopup(popup_814e7738271d3c0d0f87cd4e4101e60a)
+        marker_3edfbc2b7bc3fe0f31aa928819077a2f.bindPopup(popup_22aa5cafbb3ea397b5a35bba72d972f2)
         ;
 
         
     
     
-                marker_c4a5c256e62ce7d366eaf5cfb59fa4b5.setIcon(icon_079bad10d19f74af1907ac9f21763740);
+            marker_3edfbc2b7bc3fe0f31aa928819077a2f.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Ile d&#x27;Yeu Nord</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.2 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_3edfbc2b7bc3fe0f31aa928819077a2f.setIcon(icon_4e4480eaf057c588377a0ecb5cc15339);
             
     
-            var marker_c60c9c1d100b6dc5e727016255580f38 = L.marker(
+            var marker_50eaadb7cd56abadb7b3b70f87cb0ab7 = L.marker(
                 [46.91667, -2.72222],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_e29d9ac203f314ee8ad2628877b2fa44 = L.AwesomeMarkers.icon(
+            var icon_cb06273fcb5e22dddc59def9e92cfc50 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -884,34 +1285,47 @@ map.on('click', function () {
             );
         
     
-        var popup_03890b8f021da9113c5a34f2edf2b22b = L.popup({
-  "maxWidth": "100%",
+        var popup_d7a886e14d447d61b7666c506782913b = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_ecef7284db8d9fda87aa40ba07b75566 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDI1MSBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEuOCBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4zLjMgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4xMC42IHM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkVuZXJnw61hIGRlbCBvbGVhamU8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij43MTQga0o8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPlRlbXBlcmF0dXJhIG1hcjwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEyLjUgwrBDPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5MYXRpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+NDYuOTE2Njc8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LTIuNzIyMjI8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_03890b8f021da9113c5a34f2edf2b22b.setContent(i_frame_ecef7284db8d9fda87aa40ba07b75566);
+                var html_25b027a75746837109291e728794ed99 = $(`<div id="html_25b027a75746837109291e728794ed99" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Noirmoutier</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200251</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.8<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.1 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">10.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">662 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">12.5 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>46.917°, -2.722°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/noirmoutier" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_d7a886e14d447d61b7666c506782913b.setContent(html_25b027a75746837109291e728794ed99);
             
         
 
-        marker_c60c9c1d100b6dc5e727016255580f38.bindPopup(popup_03890b8f021da9113c5a34f2edf2b22b)
+        marker_50eaadb7cd56abadb7b3b70f87cb0ab7.bindPopup(popup_d7a886e14d447d61b7666c506782913b)
         ;
 
         
     
     
-                marker_c60c9c1d100b6dc5e727016255580f38.setIcon(icon_e29d9ac203f314ee8ad2628877b2fa44);
+            marker_50eaadb7cd56abadb7b3b70f87cb0ab7.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Noirmoutier</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.8 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_50eaadb7cd56abadb7b3b70f87cb0ab7.setIcon(icon_cb06273fcb5e22dddc59def9e92cfc50);
             
     
-            var marker_d08e4ca050a4ca1eb4a1eea02e7cc5ef = L.marker(
+            var marker_56f82b7ff74bc8f2301d3596f7248f54 = L.marker(
                 [47.239, -2.787],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_8c74b1966c8683add39c5eeb240ef300 = L.AwesomeMarkers.icon(
+            var icon_bb675555c1a0d118dff92ab2fcc8ecd1 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -922,34 +1336,47 @@ map.on('click', function () {
             );
         
     
-        var popup_2fcff5aa48212b9b5e70b84ba6fbc0cc = L.popup({
-  "maxWidth": "100%",
+        var popup_d34a6f7960eb3bab2941e71d45e83249 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_2198408cd453c87f1f31d1c4f61ca47a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA3OCBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjEuMyBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij4yLjIgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij43LjIgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RW5lcmfDrWEgZGVsIG9sZWFqZTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjE3MiBrSjwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+VGVtcGVyYXR1cmEgbWFyPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LSDCsEM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40Ny4yMzk8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LTIuNzg3PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_2fcff5aa48212b9b5e70b84ba6fbc0cc.setContent(i_frame_2198408cd453c87f1f31d1c4f61ca47a);
+                var html_8ffdf1c7ec418e1c55e9a6fd59ac044e = $(`<div id="html_8ffdf1c7ec418e1c55e9a6fd59ac044e" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy SEM-REV - Plateau du Four</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200078</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.4<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">199 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">- °C</div></div></div>   </div>   <div class="buoy-footer">     <span>47.239°, -2.787°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/sem-rev-plateau-du-four" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_d34a6f7960eb3bab2941e71d45e83249.setContent(html_8ffdf1c7ec418e1c55e9a6fd59ac044e);
             
         
 
-        marker_d08e4ca050a4ca1eb4a1eea02e7cc5ef.bindPopup(popup_2fcff5aa48212b9b5e70b84ba6fbc0cc)
+        marker_56f82b7ff74bc8f2301d3596f7248f54.bindPopup(popup_d34a6f7960eb3bab2941e71d45e83249)
         ;
 
         
     
     
-                marker_d08e4ca050a4ca1eb4a1eea02e7cc5ef.setIcon(icon_8c74b1966c8683add39c5eeb240ef300);
+            marker_56f82b7ff74bc8f2301d3596f7248f54.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy SEM-REV - Plateau du Four</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.4 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_56f82b7ff74bc8f2301d3596f7248f54.setIcon(icon_bb675555c1a0d118dff92ab2fcc8ecd1);
             
     
-            var marker_1f2763aebdd5e0021b0ebb23a7edad66 = L.marker(
+            var marker_9684dd44941dbf85f15fb32088d8efbd = L.marker(
                 [47.285, -3.285],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_57f372438cec81e0a635ba6f4e5338a4 = L.AwesomeMarkers.icon(
+            var icon_6486fde077d45361583c8be38562a8ce = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -960,34 +1387,47 @@ map.on('click', function () {
             );
         
     
-        var popup_0006ea4b8bc2d30f27af0ec633a4e77a = L.popup({
-  "maxWidth": "100%",
+        var popup_1d9b9f98cea7f1065975ec66c88756e8 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_5d7afa92f0ea5e5847e38dbff3697394 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA3NCBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjIuMCBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40LjAgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij45LjUgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RW5lcmfDrWEgZGVsIG9sZWFqZTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjcwOCBrSjwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+VGVtcGVyYXR1cmEgbWFyPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+MTMuMiDCsEM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40Ny4yODU8L3RkPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxvbmdpdHVkPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+LTMuMjg1PC90ZD4KPC90cj4KPC90cj4KPC90Ym9keT4KPC90YWJsZT4KPC9odG1sPg==" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_0006ea4b8bc2d30f27af0ec633a4e77a.setContent(i_frame_5d7afa92f0ea5e5847e38dbff3697394);
+                var html_e75a25889d68a43336ad184c25b24346 = $(`<div id="html_e75a25889d68a43336ad184c25b24346" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Belle-Ile</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200074</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.9<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.5 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">8.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">512 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">13.2 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>47.285°, -3.285°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/belle-ile" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_1d9b9f98cea7f1065975ec66c88756e8.setContent(html_e75a25889d68a43336ad184c25b24346);
             
         
 
-        marker_1f2763aebdd5e0021b0ebb23a7edad66.bindPopup(popup_0006ea4b8bc2d30f27af0ec633a4e77a)
+        marker_9684dd44941dbf85f15fb32088d8efbd.bindPopup(popup_1d9b9f98cea7f1065975ec66c88756e8)
         ;
 
         
     
     
-                marker_1f2763aebdd5e0021b0ebb23a7edad66.setIcon(icon_57f372438cec81e0a635ba6f4e5338a4);
+            marker_9684dd44941dbf85f15fb32088d8efbd.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Belle-Ile</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.9 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_9684dd44941dbf85f15fb32088d8efbd.setIcon(icon_6486fde077d45361583c8be38562a8ce);
             
     
-            var marker_e73ae57ca4da7123bb82cd82bf7a193f = L.marker(
+            var marker_69f8dbdeffa450b7fd8820f4b2efaf14 = L.marker(
                 [48.2903, -4.9683],
                 {
 }
-            ).addTo(map_e5b75fefdc01fd3e17ff12c8ac69d536);
+            ).addTo(map_eecdf631fd4b4ab0b44fe0c753669390);
         
     
-            var icon_c5fe821646cbd4f20ed51c07c1dce308 = L.AwesomeMarkers.icon(
+            var icon_c5861d9cbcf114c834412018e04830a5 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -998,24 +1438,37 @@ map.on('click', function () {
             );
         
     
-        var popup_ca208355478364cabb191eafdc4aa2b6 = L.popup({
-  "maxWidth": "100%",
+        var popup_80211853c1b727e49b27a8be7d038880 = L.popup({
+  "maxWidth": 310,
 });
 
         
             
-                var i_frame_27c4831b3cc6f4f26bfa6024b407d980 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICA8IURPQ1RZUEUgaHRtbD4KPGh0bWw+CjxoZWFkPgo8aDQgc3R5bGU9Im1hcmdpbi1ib3R0b206MDsgd2lkdGg6MzAwcHgiPjIwMjYtMTItMTcgMDQ6MzA6MDA8L2g0Pgo8aDUgc3R5bGU9Im1hcmdpbi10b3A6MnB4OyBtYXJnaW4tYm90dG9tOjZweDsiPkVzdGFjacOzbjogNjIwMDA2OSBDb3Jpb2xpcyBDb3RpZXI8L2g1Pgo8L2hlYWQ+Cjx0YWJsZSBzdHlsZT0iaGVpZ2h0OiAxMDAlOyB3aWR0aDogMzAwcHg7IGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7Ij4KPHRoZWFkPgo8dHI+Cjx0aCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmOyB0ZXh0LWFsaWduOmxlZnQ7Ij5QYXLDoW1ldHJvPC90aD4KPHRoIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmY7IHRleHQtYWxpZ246Y2VudGVyOyI+VmFsb3I8L3RoPgo8L3RyPgo8L3RoZWFkPgo8dGJvZHk+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+QWx0dXJhIHNpZ25pZmljYXRpdmEgKEhvKTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjIuNyBtPC90ZD4KPC90cj4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5BbHR1cmEgbcOheGltYSAoSG1heCk8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40LjEgbTwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+UGVyaW9kbyBtZWRpbyAoVG0wMik8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij44LjEgczwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+RW5lcmfDrWEgZGVsIG9sZWFqZTwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPjkzOSBrSjwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiAjMjA4QUI3OyI+PHNwYW4gc3R5bGU9ImNvbG9yOiAjZmZmZmZmOyI+VGVtcGVyYXR1cmEgbWFyPC9zcGFuPjwvdGQ+Cjx0ZCBzdHlsZT0id2lkdGg6IDEwMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjQzVEQ0U3O3RleHQtYWxpZ246Y2VudGVyOyI+MTMuMSDCsEM8L3RkPgo8L3RyPgo8dHI+Cjx0ZCBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogIzIwOEFCNzsiPjxzcGFuIHN0eWxlPSJjb2xvcjogI2ZmZmZmZjsiPkxhdGl0dWQ8L3NwYW4+PC90ZD4KPHRkIHN0eWxlPSJ3aWR0aDogMTAwcHg7IGJhY2tncm91bmQtY29sb3I6ICNDNURDRTc7dGV4dC1hbGlnbjpjZW50ZXI7Ij40OC4yOTAzPC90ZD4KPHRyPgo8dGQgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICMyMDhBQjc7Ij48c3BhbiBzdHlsZT0iY29sb3I6ICNmZmZmZmY7Ij5Mb25naXR1ZDwvc3Bhbj48L3RkPgo8dGQgc3R5bGU9IndpZHRoOiAxMDBweDsgYmFja2dyb3VuZC1jb2xvcjogI0M1RENFNzt0ZXh0LWFsaWduOmNlbnRlcjsiPi00Ljk2ODM8L3RkPgo8L3RyPgo8L3RyPgo8L3Rib2R5Pgo8L3RhYmxlPgo8L2h0bWw+" width="330" style="border:none !important;" height="250"></iframe>`)[0];
-                popup_ca208355478364cabb191eafdc4aa2b6.setContent(i_frame_27c4831b3cc6f4f26bfa6024b407d980);
+                var html_d8a914793acff4f8c9837be9b388e477 = $(`<div id="html_d8a914793acff4f8c9837be9b388e477" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Buoy Les Pierres Noires</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Coriolis Cotier</span>       <span>ID 6200069</span>     </div>     <div class="buoy-time">2026-12-17 05:00:00 GMT</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.9<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">4.6 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio (Tm02)</div><div class="buoy-stat-value">7.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Energía oleaje</div><div class="buoy-stat-value">979 kJ</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">13.1 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>48.29°, -4.968°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/les-pierres-noires" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_80211853c1b727e49b27a8be7d038880.setContent(html_d8a914793acff4f8c9837be9b388e477);
             
         
 
-        marker_e73ae57ca4da7123bb82cd82bf7a193f.bindPopup(popup_ca208355478364cabb191eafdc4aa2b6)
+        marker_69f8dbdeffa450b7fd8820f4b2efaf14.bindPopup(popup_80211853c1b727e49b27a8be7d038880)
         ;
 
         
     
     
-                marker_e73ae57ca4da7123bb82cd82bf7a193f.setIcon(icon_c5fe821646cbd4f20ed51c07c1dce308);
+            marker_69f8dbdeffa450b7fd8820f4b2efaf14.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Buoy Les Pierres Noires</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.9 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_69f8dbdeffa450b7fd8820f4b2efaf14.setIcon(icon_c5861d9cbcf114c834412018e04830a5);
             
 </script>
 </html>

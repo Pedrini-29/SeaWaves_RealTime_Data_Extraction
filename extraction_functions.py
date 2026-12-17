@@ -29,17 +29,17 @@ def portus_table_scraping(station):
     to_date=str(int(from_date)+2)
     for parameter in parameters:
         URL=f"https://poem.puertos.es/portus/StationData?code={station}&params={parameter}&from={from_date}@0000&to={to_date}@0000"
-        raw_data=requests.get(URL)
-        if raw_data.text == "Internal Server Error":
-            #print("No data availavle")
-            continue
-        raw_list=json.loads(raw_data.text)
         try:
+            raw_data=requests.get(URL, timeout=15)
+            if raw_data.text == "Internal Server Error":
+                continue
+            raw_list=json.loads(raw_data.text)
+            if not isinstance(raw_list, list):
+                continue
             raw_recent=raw_list[-1][-1]
-        except IndexError:
-            #print("No data available")
+            date_last, value = raw_recent[0], raw_recent[1][0]
+        except (requests.RequestException, json.JSONDecodeError, IndexError, KeyError, TypeError):
             continue
-        date_last, value = raw_recent[0], raw_recent[1][0]
         table_dict[f"{parameter}"]=[value]
         #print(date_last,value)
     #print(table_dict)
