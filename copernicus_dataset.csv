@@ -1,0 +1,26 @@
+StationCode,Station_Name,Longitude,Latitude,Depth,Network,CopernicusPrefix,SourceURL
+2136,Boya de Bilbao-Vizcaya,-3.0261,43.6309,580,Portus REDEXT,IR_TS_MO_6200024,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2136&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1135,Boya Costera de Abra-Zierbena,-3.0697,43.367,53,Portus REDCOS,IR_TS_MO_Bilbao-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1135&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1101,Boya de Pasaia II,-1.8889,43.3629,33.5,Portus REDCOS,IR_TS_MO_PasaiaII-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1101&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1117,Boya de Gijón,-5.66,43.62,54,Portus REDCOS,IR_TS_MO_Gijon-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1117&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+2244,Boya de Estaca de Bares,-7.6495,44.1201,1800,Portus REDEXT,IR_TS_MO_6200082,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2244&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1239,Boya de Langosteira II,-8.55,43.35,60,Portus REDCOS,IR_TS_MO_6201070,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1239&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+2248,Boya de Cabo Silleiro,-9.4293,42.1177,600,Portus REDEXT,IR_TS_MO_6200084,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2248&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1512,Boya de Ceuta,-5.33,35.9,21,Portus REDCOS,IR_TS_MO_Ceuta-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1512&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1560,Boya de Melilla,-2.9438,35.3193,15,Portus REDCOS,IR_TS_MO_Melilla-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1560&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+2442,Boya de Gran Canaria,-15.8179,28.1797,780,Portus REDEXT,IR_TS_MO_1300130,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2442&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1414,Boya de Las Palmas Este,-15.4,28.05,30,Portus REDCOS,IR_TS_MO_LasPalmas-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1414&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+1421,Boya de Santa Cruz de Tenerife,-16.239,28.4648,56,Portus REDCOS,IR_TS_MO_Tenerife-coast-buoy,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1421&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+2446,Boya de Tenerife Sur,-16.6144,27.9966,710,Portus REDEXT,IR_TS_MO_1300131,https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2446&variables=WAVE&isRadar=false&latId=&lonId=&locale=es
+32001,Boya de Gascogne,-5.0,45.3,,Météo-France / UKMO,GL_TS_MO_6200001,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gbh3q
+32163,Boya Brittany,-8.47,47.55,,Met Office,GL_TS_MO_6200163,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gb3yx
+22092,Boya M3 SW of Mizen Head,-10.33,51.13,,Marine Institute / Met Office,IR_TS_MO_6200092,https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gc0du
+6200079,Buoy Saint-Jean-de-Luz,-1.6766,43.403,,CANDHIS / Coriolis,GL_TS_MO_6200079,https://labouee.app/en/buoy/saint-jean-de-luz
+6200066,Buoy Anglet,-1.614,43.53,,CANDHIS / Coriolis,GL_TS_MO_6200066,https://labouee.app/en/buoy/anglet
+6200064,Buoy Cap Ferret,-1.4478,44.6503,,CANDHIS / Coriolis,GL_TS_MO_6200064,https://labouee.app/en/buoy/cap-ferret
+6200080,Buoy Oléron Large,-1.8336,45.9163,,CANDHIS / Coriolis,GL_TS_MO_6200080,https://labouee.app/en/buoy/oleron-large
+6200067,Buoy Ile d'Yeu Nord,-2.295,46.8332,,CANDHIS / Coriolis,GL_TS_MO_6200067,https://labouee.app/en/buoy/ile-d-yeu-nord
+6200251,Buoy Noirmoutier,-2.72222,46.91667,,CANDHIS / Coriolis,GL_TS_MO_6200251,https://labouee.app/en/buoy/noirmoutier
+6200078,Buoy SEM-REV - Plateau du Four,-2.787,47.239,,CANDHIS / Coriolis,GL_TS_MO_6200078,https://labouee.app/en/buoy/sem-rev-plateau-du-four
+6200074,Buoy Belle-Ile,-3.285,47.285,,CANDHIS / Coriolis,GL_TS_MO_6200074,https://labouee.app/en/buoy/belle-ile
+6200069,Buoy Les Pierres Noires,-4.9683,48.2903,,CANDHIS / Coriolis,GL_TS_MO_6200069,https://labouee.app/en/buoy/les-pierres-noires

@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f67752b6a3b909ea0cab0b81e265f0d6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<style>
+.leaflet-popup-content-wrapper {
+    background: #ffffff !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    margin: 0 !important;
+    width: auto !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: #0f172a;
+}
+
+.leaflet-popup-tip {
+    background: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    top: 10px !important;
+    right: 10px !important;
+    width: 24px !important;
+    height: 24px !important;
+    line-height: 22px !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-align: center;
+    padding: 0 !important;
+    transition: background 0.15s ease;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+    background: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+}
+
+.buoy-card {
+    width: 290px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.buoy-header {
+    padding: 13px 38px 12px 15px;
+    color: #ffffff;
+}
+
+.buoy-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.01em;
+}
+
+.buoy-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    opacity: 0.92;
+}
+
+.buoy-source-pill {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.buoy-time {
+    font-size: 11px;
+    opacity: 0.88;
+    margin-top: 5px;
+}
+
+.buoy-body {
+    padding: 12px 14px 10px 14px;
+}
+
+.buoy-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.buoy-hero-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.buoy-hero-value {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #0f172a;
+}
+
+.buoy-hero-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}
+
+.buoy-state-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.buoy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.buoy-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 9px;
+}
+
+.buoy-grid .buoy-stat:last-child:nth-child(odd) {
+    grid-column: span 2;
+}
+
+.buoy-stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.buoy-stat-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.buoy-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 10px 14px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.buoy-link {
+    color: #0284c7 !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.buoy-link:hover {
+    text-decoration: underline !important;
+}
+
+.leaflet-tooltip.buoy-tooltip {
+    background: rgba(15, 23, 42, 0.92);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+}
+
+.leaflet-tooltip-top.buoy-tooltip::before {
+    border-top-color: rgba(15, 23, 42, 0.92);
+}
+</style>
+    
+            <div class="folium-map" id="map_f67752b6a3b909ea0cab0b81e265f0d6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f67752b6a3b909ea0cab0b81e265f0d6 = L.map(
+                "map_f67752b6a3b909ea0cab0b81e265f0d6",
+                {
+                    center: [43.26, -2.93],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4.5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a56635aaae17e0f9c3be2357de4c9cba = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a56635aaae17e0f9c3be2357de4c9cba.addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var tile_layer_788579725ebafca54df6bad0ec84c678 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var marker_638013eb5600d5fd0eb001adcf51330c = L.marker(
+                [43.6309, -3.0261],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_24471b8ea81821db043c24015a8b0026 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_98c404a780d50c1fe534fb364a228311 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_300cee11bd3d3d9e98f86d79672cf115 = $(`<div id="html_300cee11bd3d3d9e98f86d79672cf115" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Bilbao-Vizcaya</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDEXT</span>       <span>ID 2136</span>     </div>     <div class="buoy-time">2026-12-17 18:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.99<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">7.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.3 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">291°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">29°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15.4 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1009 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">7.7 kt SSE</div></div></div>   </div>   <div class="buoy-footer">     <span>43.631°, -3.026°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2136&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_98c404a780d50c1fe534fb364a228311.setContent(html_300cee11bd3d3d9e98f86d79672cf115);
+            
+        
+
+        marker_638013eb5600d5fd0eb001adcf51330c.bindPopup(popup_98c404a780d50c1fe534fb364a228311)
+        ;
+
+        
+    
+    
+            marker_638013eb5600d5fd0eb001adcf51330c.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Bilbao-Vizcaya</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.99 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_638013eb5600d5fd0eb001adcf51330c.setIcon(icon_24471b8ea81821db043c24015a8b0026);
+            
+    
+            var marker_88e70478d54a533e43b1e251abae8a6b = L.marker(
+                [43.367, -3.0697],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_84e15b7cecd9281c3083c329a235706d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8ac70c47fede4c3071c731a0b97a9fd = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_f558904667a127a18876729fd09d1625 = $(`<div id="html_f558904667a127a18876729fd09d1625" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya Costera de Abra-Zierbena</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1135</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.57<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.36 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">7.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">321°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.367°, -3.07°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1135&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_f8ac70c47fede4c3071c731a0b97a9fd.setContent(html_f558904667a127a18876729fd09d1625);
+            
+        
+
+        marker_88e70478d54a533e43b1e251abae8a6b.bindPopup(popup_f8ac70c47fede4c3071c731a0b97a9fd)
+        ;
+
+        
+    
+    
+            marker_88e70478d54a533e43b1e251abae8a6b.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya Costera de Abra-Zierbena</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.57 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_88e70478d54a533e43b1e251abae8a6b.setIcon(icon_84e15b7cecd9281c3083c329a235706d);
+            
+    
+            var marker_011cbacfa6491b365f8c1d91015bd984 = L.marker(
+                [43.3629, -1.8889],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_38fcaf58ab4e4b17a2b502db3989102a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4f7007e2a23e06cb64fcf04bef376a65 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_d03a6ed6c93959bd391f44e3f228a97d = $(`<div id="html_d03a6ed6c93959bd391f44e3f228a97d" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Pasaia II</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1101</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.89<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.14 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">7.3 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">308°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.363°, -1.889°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1101&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_4f7007e2a23e06cb64fcf04bef376a65.setContent(html_d03a6ed6c93959bd391f44e3f228a97d);
+            
+        
+
+        marker_011cbacfa6491b365f8c1d91015bd984.bindPopup(popup_4f7007e2a23e06cb64fcf04bef376a65)
+        ;
+
+        
+    
+    
+            marker_011cbacfa6491b365f8c1d91015bd984.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Pasaia II</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.89 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_011cbacfa6491b365f8c1d91015bd984.setIcon(icon_38fcaf58ab4e4b17a2b502db3989102a);
+            
+    
+            var marker_83138bb2b5cdb4c6291538fb763be6d8 = L.marker(
+                [43.62, -5.66],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_f640d6650dd6e25ad724970bcbdf7459 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_22a4d0220133b9d3a4e63b0adb7f70e4 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_97aea30da08511efed8b43fd8c25ac47 = $(`<div id="html_97aea30da08511efed8b43fd8c25ac47" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Gijón</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1117</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.68<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.54 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">7.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">328°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.5 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.62°, -5.66°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1117&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_22a4d0220133b9d3a4e63b0adb7f70e4.setContent(html_97aea30da08511efed8b43fd8c25ac47);
+            
+        
+
+        marker_83138bb2b5cdb4c6291538fb763be6d8.bindPopup(popup_22a4d0220133b9d3a4e63b0adb7f70e4)
+        ;
+
+        
+    
+    
+            marker_83138bb2b5cdb4c6291538fb763be6d8.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Gijón</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.68 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_83138bb2b5cdb4c6291538fb763be6d8.setIcon(icon_f640d6650dd6e25ad724970bcbdf7459);
+            
+    
+            var marker_0744ede770a6252279de20c72301b183 = L.marker(
+                [44.1201, -7.6495],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_ca3c3edfd76a24df1c9d4dda55b02973 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1cdccdc5fa777464a76b81774e7c1c80 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_6208b60457d6577544699f4e4cb1352a = $(`<div id="html_6208b60457d6577544699f4e4cb1352a" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Estaca de Bares</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDEXT</span>       <span>ID 2244</span>     </div>     <div class="buoy-time">2026-12-17 18:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">3.4<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">4.91 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">6.4 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">272°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">293°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15.1 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1004 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">25.5 kt SSW</div></div></div>   </div>   <div class="buoy-footer">     <span>44.12°, -7.649°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2244&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_1cdccdc5fa777464a76b81774e7c1c80.setContent(html_6208b60457d6577544699f4e4cb1352a);
+            
+        
+
+        marker_0744ede770a6252279de20c72301b183.bindPopup(popup_1cdccdc5fa777464a76b81774e7c1c80)
+        ;
+
+        
+    
+    
+            marker_0744ede770a6252279de20c72301b183.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Estaca de Bares</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">3.4 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_0744ede770a6252279de20c72301b183.setIcon(icon_ca3c3edfd76a24df1c9d4dda55b02973);
+            
+    
+            var marker_749f9b78f08684baed65dd25487e6ad2 = L.marker(
+                [43.35, -8.55],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_369611d7cab1eb12c42e98c55d0c09ce = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0a18ad58d9b1676ddb4300ebf08061b5 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_f5de604f545ba23d3cace970b78ab8e6 = $(`<div id="html_f5de604f545ba23d3cace970b78ab8e6" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Langosteira II</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1239</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2.1<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.83 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">6.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.4 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">313°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">13.1 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">20.4 kt SSW</div></div></div>   </div>   <div class="buoy-footer">     <span>43.35°, -8.55°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1239&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_0a18ad58d9b1676ddb4300ebf08061b5.setContent(html_f5de604f545ba23d3cace970b78ab8e6);
+            
+        
+
+        marker_749f9b78f08684baed65dd25487e6ad2.bindPopup(popup_0a18ad58d9b1676ddb4300ebf08061b5)
+        ;
+
+        
+    
+    
+            marker_749f9b78f08684baed65dd25487e6ad2.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Langosteira II</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2.1 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_749f9b78f08684baed65dd25487e6ad2.setIcon(icon_369611d7cab1eb12c42e98c55d0c09ce);
+            
+    
+            var marker_7d25cc339942c71125a271f20ab359de = L.marker(
+                [42.1177, -9.4293],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_1f340c3d31abfa0f3b6367a7d395ef14 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7320e3f08638726bca28571075410068 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_0dd7dde5bc0f4d61ffcc2bdba7c63d03 = $(`<div id="html_0dd7dde5bc0f4d61ffcc2bdba7c63d03" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Cabo Silleiro</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDEXT</span>       <span>ID 2248</span>     </div>     <div class="buoy-time">2026-12-17 18:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">3.05<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">4.22 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">6.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">296°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">326°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15.7 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1009 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">20.5 kt SW</div></div></div>   </div>   <div class="buoy-footer">     <span>42.118°, -9.429°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2248&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_7320e3f08638726bca28571075410068.setContent(html_0dd7dde5bc0f4d61ffcc2bdba7c63d03);
+            
+        
+
+        marker_7d25cc339942c71125a271f20ab359de.bindPopup(popup_7320e3f08638726bca28571075410068)
+        ;
+
+        
+    
+    
+            marker_7d25cc339942c71125a271f20ab359de.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Cabo Silleiro</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">3.05 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_7d25cc339942c71125a271f20ab359de.setIcon(icon_1f340c3d31abfa0f3b6367a7d395ef14);
+            
+    
+            var marker_9e55bb663e73f2c2d7cb76274a40f5ad = L.marker(
+                [35.9, -5.33],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_cf1d64d285a3bb85ee9f365e5983af10 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4e2689879c0bfe57c20a68cd97a6027d = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_92458ab37e789954566fe6f7a2d44154 = $(`<div id="html_92458ab37e789954566fe6f7a2d44154" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #475569, #64748b);">     <div class="buoy-title">Boya de Ceuta</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1512</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.41<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #64748b;">Calma</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.67 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">3.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">3.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">344°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">18.4 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>35.9°, -5.33°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1512&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_4e2689879c0bfe57c20a68cd97a6027d.setContent(html_92458ab37e789954566fe6f7a2d44154);
+            
+        
+
+        marker_9e55bb663e73f2c2d7cb76274a40f5ad.bindPopup(popup_4e2689879c0bfe57c20a68cd97a6027d)
+        ;
+
+        
+    
+    
+            marker_9e55bb663e73f2c2d7cb76274a40f5ad.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span><span>Boya de Ceuta</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.41 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_9e55bb663e73f2c2d7cb76274a40f5ad.setIcon(icon_cf1d64d285a3bb85ee9f365e5983af10);
+            
+    
+            var marker_13ab045f5ab3b5aa985557316cdfbafb = L.marker(
+                [35.3193, -2.9438],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_8158be56ffddf7863c3808dec7573d2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_969a81935a6906c696f540d5cc949165 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_96db97029302e679083bfc5c491dec54 = $(`<div id="html_96db97029302e679083bfc5c491dec54" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #475569, #64748b);">     <div class="buoy-title">Boya de Melilla</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1560</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.28<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #64748b;">Calma</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.57 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">3.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">6.9 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">15°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">17.6 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>35.319°, -2.944°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1560&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_969a81935a6906c696f540d5cc949165.setContent(html_96db97029302e679083bfc5c491dec54);
+            
+        
+
+        marker_13ab045f5ab3b5aa985557316cdfbafb.bindPopup(popup_969a81935a6906c696f540d5cc949165)
+        ;
+
+        
+    
+    
+            marker_13ab045f5ab3b5aa985557316cdfbafb.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span><span>Boya de Melilla</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.28 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_13ab045f5ab3b5aa985557316cdfbafb.setIcon(icon_8158be56ffddf7863c3808dec7573d2d);
+            
+    
+            var marker_cc12d7ab4c580e0be9b35b618e40c312 = L.marker(
+                [28.1797, -15.8179],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_5b4a0a8de446865f2c426d6a919c46d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7dc27f50ce4b1b15ae72cd356d16ddc = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_70c60c221e0e5aedc0882ea960abcd74 = $(`<div id="html_70c60c221e0e5aedc0882ea960abcd74" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Boya de Gran Canaria</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDEXT</span>       <span>ID 2442</span>     </div>     <div class="buoy-time">2026-12-17 18:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.64<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.63 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">5.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.7 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">5°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">357°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">21.8 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1023 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">16.4 kt NNE</div></div></div>   </div>   <div class="buoy-footer">     <span>28.18°, -15.818°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2442&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_e7dc27f50ce4b1b15ae72cd356d16ddc.setContent(html_70c60c221e0e5aedc0882ea960abcd74);
+            
+        
+
+        marker_cc12d7ab4c580e0be9b35b618e40c312.bindPopup(popup_e7dc27f50ce4b1b15ae72cd356d16ddc)
+        ;
+
+        
+    
+    
+            marker_cc12d7ab4c580e0be9b35b618e40c312.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Boya de Gran Canaria</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.64 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_cc12d7ab4c580e0be9b35b618e40c312.setIcon(icon_5b4a0a8de446865f2c426d6a919c46d7);
+            
+    
+            var marker_ea5f8882dc58751b9eed69c049757836 = L.marker(
+                [28.05, -15.4],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_918337868ead3e73ff07e7fbe7c10123 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e23779ea60b0f3590489e4b012634856 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_036a31ef832c421c8e240218a31dbc48 = $(`<div id="html_036a31ef832c421c8e240218a31dbc48" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">     <div class="buoy-title">Boya de Las Palmas Este</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1414</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.64<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #0284c7;">Suave</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.92 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">3.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">14.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">4°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">21.9 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>28.05°, -15.4°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1414&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_e23779ea60b0f3590489e4b012634856.setContent(html_036a31ef832c421c8e240218a31dbc48);
+            
+        
+
+        marker_ea5f8882dc58751b9eed69c049757836.bindPopup(popup_e23779ea60b0f3590489e4b012634856)
+        ;
+
+        
+    
+    
+            marker_ea5f8882dc58751b9eed69c049757836.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block;"></span><span>Boya de Las Palmas Este</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.64 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_ea5f8882dc58751b9eed69c049757836.setIcon(icon_918337868ead3e73ff07e7fbe7c10123);
+            
+    
+            var marker_cf552176683948d27d520c317225b4f0 = L.marker(
+                [28.4648, -16.239],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_eb57b9bba2ec947f78d9c177b2724613 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_909fff061943142c4148ac42f53879ed = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_ab4fe3ac1316a9bcba5a2dd9b9372ea4 = $(`<div id="html_ab4fe3ac1316a9bcba5a2dd9b9372ea4" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">     <div class="buoy-title">Boya de Santa Cruz de Tenerife</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDCOS</span>       <span>ID 1421</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.64<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #0284c7;">Suave</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">0.93 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">3.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">13.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">47°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">22.2 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>28.465°, -16.239°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=1421&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_909fff061943142c4148ac42f53879ed.setContent(html_ab4fe3ac1316a9bcba5a2dd9b9372ea4);
+            
+        
+
+        marker_cf552176683948d27d520c317225b4f0.bindPopup(popup_909fff061943142c4148ac42f53879ed)
+        ;
+
+        
+    
+    
+            marker_cf552176683948d27d520c317225b4f0.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block;"></span><span>Boya de Santa Cruz de Tenerife</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.64 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_cf552176683948d27d520c317225b4f0.setIcon(icon_eb57b9bba2ec947f78d9c177b2724613);
+            
+    
+            var marker_e6134a7648069c5a05371fbeeaf31bd2 = L.marker(
+                [27.9966, -16.6144],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_3680388c3248eabcb37ee0e63ecca9ed = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_16b229a94a6f15441b795d4279c93a2e = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_13490ba7f17bdea62c52573824047669 = $(`<div id="html_13490ba7f17bdea62c52573824047669" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #0369a1, #0ea5e9);">     <div class="buoy-title">Boya de Tenerife Sur</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Portus REDEXT</span>       <span>ID 2446</span>     </div>     <div class="buoy-time">2026-12-17 18:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">0.7<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #0284c7;">Suave</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">1.06 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">3.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">4.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">83°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">9°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">22.8 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1023 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">12.8 kt ENE</div></div></div>   </div>   <div class="buoy-footer">     <span>27.997°, -16.614°</span>     <a class="buoy-link" href="https://portus.puertos.es/#/dataTablesRTWidget?stationCode=2446&amp;variables=WAVE&amp;isRadar=false&amp;latId=&amp;lonId=&amp;locale=es" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_16b229a94a6f15441b795d4279c93a2e.setContent(html_13490ba7f17bdea62c52573824047669);
+            
+        
+
+        marker_e6134a7648069c5a05371fbeeaf31bd2.bindPopup(popup_16b229a94a6f15441b795d4279c93a2e)
+        ;
+
+        
+    
+    
+            marker_e6134a7648069c5a05371fbeeaf31bd2.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#0284c7;display:inline-block;"></span><span>Boya de Tenerife Sur</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">0.7 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_e6134a7648069c5a05371fbeeaf31bd2.setIcon(icon_3680388c3248eabcb37ee0e63ecca9ed);
+            
+    
+            var marker_26ae54f0cc3978dfc4c5bb8e69303852 = L.marker(
+                [45.3, -5.0],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_7f82f25621aa4cd2f1a25271e66ca074 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc77e87d5150e52510490f97a62c3e09 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_d6cb645c8794d107de8ad6911f263e77 = $(`<div id="html_d6cb645c8794d107de8ad6911f263e77" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Boya de Gascogne</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Météo-France / UKMO</span>       <span>ID 32001</span>     </div>     <div class="buoy-time">2026-12-16 20:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">3<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">4.7 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">283°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15.2 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">1018 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">12.6 kt WNW</div></div></div>   </div>   <div class="buoy-footer">     <span>45.3°, -5°</span>     <a class="buoy-link" href="https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gbh3q" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_dc77e87d5150e52510490f97a62c3e09.setContent(html_d6cb645c8794d107de8ad6911f263e77);
+            
+        
+
+        marker_26ae54f0cc3978dfc4c5bb8e69303852.bindPopup(popup_dc77e87d5150e52510490f97a62c3e09)
+        ;
+
+        
+    
+    
+            marker_26ae54f0cc3978dfc4c5bb8e69303852.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Boya de Gascogne</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">3 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_26ae54f0cc3978dfc4c5bb8e69303852.setIcon(icon_7f82f25621aa4cd2f1a25271e66ca074);
+            
+    
+            var marker_eed846566e36081d4be71863e948a085 = L.marker(
+                [47.55, -8.47],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_67fb514ef84e868477b3220054f5f285 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3c6aabb13bd47977fe247d6612445657 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_bdd08e56b873d83d07ed675f09763a03 = $(`<div id="html_bdd08e56b873d83d07ed675f09763a03" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">     <div class="buoy-title">Boya Brittany</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Met Office</span>       <span>ID 32163</span>     </div>     <div class="buoy-time">2026-12-17 15:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">4.6<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #dc2626;">Muy alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">6.8 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo de pico</div><div class="buoy-stat-value">12.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.1 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">996 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">33.2 kt SSW</div></div></div>   </div>   <div class="buoy-footer">     <span>47.55°, -8.47°</span>     <a class="buoy-link" href="https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gb3yx" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_3c6aabb13bd47977fe247d6612445657.setContent(html_bdd08e56b873d83d07ed675f09763a03);
+            
+        
+
+        marker_eed846566e36081d4be71863e948a085.bindPopup(popup_3c6aabb13bd47977fe247d6612445657)
+        ;
+
+        
+    
+    
+            marker_eed846566e36081d4be71863e948a085.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span><span>Boya Brittany</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">4.6 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_eed846566e36081d4be71863e948a085.setIcon(icon_67fb514ef84e868477b3220054f5f285);
+            
+    
+            var marker_4f4f0075dacd66f2cf1024db881ce0c3 = L.marker(
+                [51.13, -10.33],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_e50b9e9c92edc87e5a8c6380fff7fdae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9c47e848b86d0fda4b645f28ddcc8be6 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_e5559e68ce756cffe6c086026469eb66 = $(`<div id="html_e5559e68ce756cffe6c086026469eb66" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #b91c1c, #ef4444);">     <div class="buoy-title">Boya M3 SW of Mizen Head</div>     <div class="buoy-meta">       <span class="buoy-source-pill">Marine Institute / Met Office</span>       <span>ID 22092</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">5.04<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #dc2626;">Muy alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">8.91 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">8.2 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. media</div><div class="buoy-stat-value">255°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">12.4 °C</div></div><div class="buoy-stat"><div class="buoy-stat-label">Presión</div><div class="buoy-stat-value">987 hPa</div></div><div class="buoy-stat"><div class="buoy-stat-label">Viento</div><div class="buoy-stat-value">25.3 kt W</div></div></div>   </div>   <div class="buoy-footer">     <span>51.13°, -10.33°</span>     <a class="buoy-link" href="https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/observations/gc0du" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_9c47e848b86d0fda4b645f28ddcc8be6.setContent(html_e5559e68ce756cffe6c086026469eb66);
+            
+        
+
+        marker_4f4f0075dacd66f2cf1024db881ce0c3.bindPopup(popup_9c47e848b86d0fda4b645f28ddcc8be6)
+        ;
+
+        
+    
+    
+            marker_4f4f0075dacd66f2cf1024db881ce0c3.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span><span>Boya M3 SW of Mizen Head</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">5.04 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_4f4f0075dacd66f2cf1024db881ce0c3.setIcon(icon_e50b9e9c92edc87e5a8c6380fff7fdae);
+            
+    
+            var marker_0d9e7d5fa787e835d535f15e996db8d4 = L.marker(
+                [43.403, -1.6766],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_557bdf26b8d3bc3b7650de1f7ed221f7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7ad2b29bb13808aa617a8ef34fae5f7 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_55348e69acbc923c9a26ec3ea0864e16 = $(`<div id="html_55348e69acbc923c9a26ec3ea0864e16" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Saint-Jean-de-Luz</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200079</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.8<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">11.5 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">319°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.7 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.403°, -1.677°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/saint-jean-de-luz" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_b7ad2b29bb13808aa617a8ef34fae5f7.setContent(html_55348e69acbc923c9a26ec3ea0864e16);
+            
+        
+
+        marker_0d9e7d5fa787e835d535f15e996db8d4.bindPopup(popup_b7ad2b29bb13808aa617a8ef34fae5f7)
+        ;
+
+        
+    
+    
+            marker_0d9e7d5fa787e835d535f15e996db8d4.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Saint-Jean-de-Luz</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.8 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_0d9e7d5fa787e835d535f15e996db8d4.setIcon(icon_557bdf26b8d3bc3b7650de1f7ed221f7);
+            
+    
+            var marker_aca27cc22b020166728ea5fdd0d06f42 = L.marker(
+                [43.53, -1.614],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_d7daa8db718e1e525cc344e7debbc529 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_55cc85ffbd003de3849070102d3e19e3 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_51cfe865a916470d8e4e432900991e37 = $(`<div id="html_51cfe865a916470d8e4e432900991e37" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Anglet</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200066</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.8<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.7 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">11.3 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">299°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">14.1 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>43.53°, -1.614°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/anglet" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_55cc85ffbd003de3849070102d3e19e3.setContent(html_51cfe865a916470d8e4e432900991e37);
+            
+        
+
+        marker_aca27cc22b020166728ea5fdd0d06f42.bindPopup(popup_55cc85ffbd003de3849070102d3e19e3)
+        ;
+
+        
+    
+    
+            marker_aca27cc22b020166728ea5fdd0d06f42.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Anglet</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.8 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_aca27cc22b020166728ea5fdd0d06f42.setIcon(icon_d7daa8db718e1e525cc344e7debbc529);
+            
+    
+            var marker_fdd5e6a0cdd2af6fc34afd434ae7ee0f = L.marker(
+                [44.6503, -1.4478],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_28b321563652264a92848c9313ea8860 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_24bc6cf303db198addcd220ce7e81f56 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_4c0b0a5269fa2d200a9b05e17aeab53f = $(`<div id="html_4c0b0a5269fa2d200a9b05e17aeab53f" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Cap Ferret</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200064</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.1 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">10.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">29°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">15 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>44.65°, -1.448°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/cap-ferret" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_24bc6cf303db198addcd220ce7e81f56.setContent(html_4c0b0a5269fa2d200a9b05e17aeab53f);
+            
+        
+
+        marker_fdd5e6a0cdd2af6fc34afd434ae7ee0f.bindPopup(popup_24bc6cf303db198addcd220ce7e81f56)
+        ;
+
+        
+    
+    
+            marker_fdd5e6a0cdd2af6fc34afd434ae7ee0f.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Cap Ferret</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_fdd5e6a0cdd2af6fc34afd434ae7ee0f.setIcon(icon_28b321563652264a92848c9313ea8860);
+            
+    
+            var marker_1931fd090359e5fc903d7ad5fe618196 = L.marker(
+                [46.8332, -2.295],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_c482f5538f33a0069593401502e60ca7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f967208f7f98039d61058e2d9c35ad0f = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_15d513283c27361f9608d3886a97c214 = $(`<div id="html_15d513283c27361f9608d3886a97c214" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Ile d&#x27;Yeu Nord</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200067</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.3<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.1 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">8.7 s</div></div></div>   </div>   <div class="buoy-footer">     <span>46.833°, -2.295°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/ile-d-yeu-nord" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_f967208f7f98039d61058e2d9c35ad0f.setContent(html_15d513283c27361f9608d3886a97c214);
+            
+        
+
+        marker_1931fd090359e5fc903d7ad5fe618196.bindPopup(popup_f967208f7f98039d61058e2d9c35ad0f)
+        ;
+
+        
+    
+    
+            marker_1931fd090359e5fc903d7ad5fe618196.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Ile d&#x27;Yeu Nord</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.3 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_1931fd090359e5fc903d7ad5fe618196.setIcon(icon_c482f5538f33a0069593401502e60ca7);
+            
+    
+            var marker_e02bd5ce1e78d8b2302d022465ea3d7f = L.marker(
+                [46.91667, -2.72222],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_ad487bdc61fd8c3d515779a3cb7d8996 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d6dc6ce3cb1afb319869281a0b781867 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_cab98f0312c2a259f7478e3dbeb3d004 = $(`<div id="html_cab98f0312c2a259f7478e3dbeb3d004" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Noirmoutier</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200251</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.6<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.1 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">9.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">265°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">12.6 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>46.917°, -2.722°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/noirmoutier" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_d6dc6ce3cb1afb319869281a0b781867.setContent(html_cab98f0312c2a259f7478e3dbeb3d004);
+            
+        
+
+        marker_e02bd5ce1e78d8b2302d022465ea3d7f.bindPopup(popup_d6dc6ce3cb1afb319869281a0b781867)
+        ;
+
+        
+    
+    
+            marker_e02bd5ce1e78d8b2302d022465ea3d7f.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Noirmoutier</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.6 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_e02bd5ce1e78d8b2302d022465ea3d7f.setIcon(icon_ad487bdc61fd8c3d515779a3cb7d8996);
+            
+    
+            var marker_5436cd1026b226ec963a4f7469e96247 = L.marker(
+                [47.239, -2.787],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_305ad9e154fba996556a3eb3b8379c6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1cc3f11128d181343ed82b2ba91b4b44 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_545fe2fb125f469cb0784eb669f9a9e1 = $(`<div id="html_545fe2fb125f469cb0784eb669f9a9e1" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy SEM-REV - Plateau du Four</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200078</span>     </div>     <div class="buoy-time">2026-12-17 16:30:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">1.3<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">2.2 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">6.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">265°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">12.6 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>47.239°, -2.787°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/sem-rev-plateau-du-four" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_1cc3f11128d181343ed82b2ba91b4b44.setContent(html_545fe2fb125f469cb0784eb669f9a9e1);
+            
+        
+
+        marker_5436cd1026b226ec963a4f7469e96247.bindPopup(popup_1cc3f11128d181343ed82b2ba91b4b44)
+        ;
+
+        
+    
+    
+            marker_5436cd1026b226ec963a4f7469e96247.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy SEM-REV - Plateau du Four</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">1.3 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_5436cd1026b226ec963a4f7469e96247.setIcon(icon_305ad9e154fba996556a3eb3b8379c6a);
+            
+    
+            var marker_34e157b75324d66c93ff1a994943c3be = L.marker(
+                [47.285, -3.285],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_fa37c0691dd7dd386b35712eb9173d7f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e0db13767d197b2026cba76a3679e3d = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_242d36ba8169a23a563eba2cff915792 = $(`<div id="html_242d36ba8169a23a563eba2cff915792" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #15803d, #22c55e);">     <div class="buoy-title">Buoy Belle-Ile</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200074</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">2<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #16a34a;">Moderado</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">3.4 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">8.6 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">279°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">13.3 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>47.285°, -3.285°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/belle-ile" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_8e0db13767d197b2026cba76a3679e3d.setContent(html_242d36ba8169a23a563eba2cff915792);
+            
+        
+
+        marker_34e157b75324d66c93ff1a994943c3be.bindPopup(popup_8e0db13767d197b2026cba76a3679e3d)
+        ;
+
+        
+    
+    
+            marker_34e157b75324d66c93ff1a994943c3be.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span><span>Buoy Belle-Ile</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">2 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_34e157b75324d66c93ff1a994943c3be.setIcon(icon_fa37c0691dd7dd386b35712eb9173d7f);
+            
+    
+            var marker_2660aa205e3b1f498c0d58f83f11e820 = L.marker(
+                [48.2903, -4.9683],
+                {
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+        
+    
+            var icon_c63ae836634201871905d0314c0dc895 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "water",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ab3cb85b3072110a98370aef77f65fe8 = L.popup({
+  "maxWidth": 310,
+});
+
+        
+            
+                var html_5319044b04e6c6d65c0c65d999c249e7 = $(`<div id="html_5319044b04e6c6d65c0c65d999c249e7" style="width: 100.0%; height: 100.0%;"><div class="buoy-card">   <div class="buoy-header" style="background: linear-gradient(135deg, #c2410c, #f97316);">     <div class="buoy-title">Buoy Les Pierres Noires</div>     <div class="buoy-meta">       <span class="buoy-source-pill">CANDHIS / Coriolis</span>       <span>ID 6200069</span>     </div>     <div class="buoy-time">2026-12-17 17:00:00 GMT · Copernicus In Situ</div>   </div>   <div class="buoy-body">     <div class="buoy-hero">       <div>         <div class="buoy-hero-label">Altura significativa (H&#8320;)</div>         <div class="buoy-hero-value">3.2<span class="buoy-hero-unit">m</span></div>       </div>       <span class="buoy-state-badge" style="background: #ea580c;">Alto</span>     </div>     <div class="buoy-grid"><div class="buoy-stat"><div class="buoy-stat-label">Altura máx. (Hmax)</div><div class="buoy-stat-value">5 m</div></div><div class="buoy-stat"><div class="buoy-stat-label">Periodo medio</div><div class="buoy-stat-value">8.1 s</div></div><div class="buoy-stat"><div class="buoy-stat-label">Dir. pico</div><div class="buoy-stat-value">221°</div></div><div class="buoy-stat"><div class="buoy-stat-label">Temp. del mar</div><div class="buoy-stat-value">13.1 °C</div></div></div>   </div>   <div class="buoy-footer">     <span>48.29°, -4.968°</span>     <a class="buoy-link" href="https://labouee.app/en/buoy/les-pierres-noires" target="_blank" rel="noopener">Fuente &#8599;</a>   </div> </div></div>`)[0];
+                popup_ab3cb85b3072110a98370aef77f65fe8.setContent(html_5319044b04e6c6d65c0c65d999c249e7);
+            
+        
+
+        marker_2660aa205e3b1f498c0d58f83f11e820.bindPopup(popup_ab3cb85b3072110a98370aef77f65fe8)
+        ;
+
+        
+    
+    
+            marker_2660aa205e3b1f498c0d58f83f11e820.bindTooltip(
+                `<div>
+                     <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:50%;background:#ea580c;display:inline-block;"></span><span>Buoy Les Pierres Noires</span><span style="opacity:0.75;">&middot;</span><span style="color:#7dd3fc;">3.2 m</span></span>
+                 </div>`,
+                {
+  "direction": "top",
+  "offset": [0, -14],
+  "className": "buoy-tooltip",
+  "sticky": false,
+}
+            );
+        
+    
+                marker_2660aa205e3b1f498c0d58f83f11e820.setIcon(icon_c63ae836634201871905d0314c0dc895);
+            
+    
+            var layer_control_5cd058a6da831981046078e07906df7e_layers = {
+                base_layers : {
+                    "Esri Ocean" : tile_layer_a56635aaae17e0f9c3be2357de4c9cba,
+                    "CartoDB Voyager" : tile_layer_788579725ebafca54df6bad0ec84c678,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_5cd058a6da831981046078e07906df7e = L.control.layers(
+                layer_control_5cd058a6da831981046078e07906df7e_layers.base_layers,
+                layer_control_5cd058a6da831981046078e07906df7e_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_f67752b6a3b909ea0cab0b81e265f0d6);
+
+        
+</script>
+</html>
